@@ -36,7 +36,7 @@ class S3Sync(
         val file = prepareBackupFile(config, password)
         try {
             val client = getS3Client(config)
-            val key = "rikkahub_backups/${file.name}"
+            val key = "${config.backupPrefix()}${file.name}"
             client.putObject(
                 key = key,
                 file = file,
@@ -50,13 +50,18 @@ class S3Sync(
 
     suspend fun listBackupFiles(config: S3Config): List<S3BackupItem> = withContext(Dispatchers.IO) {
         val client = getS3Client(config)
+        val prefix = config.backupPrefix()
         val result = client.listObjects(
-            prefix = "rikkahub_backups/",
+            prefix = prefix,
             maxKeys = 1000
         ).getOrThrow()
 
         result.objects
-            .filter { it.key.startsWith("rikkahub_backups/backup_") && (it.key.endsWith(".zip") || it.key.endsWith(".rkhb")) }
+            .filter { obj ->
+                val name = obj.key.removePrefix(prefix)
+                obj.key.startsWith(prefix) && '/' !in name && name.startsWith("backup_") &&
+                    (name.endsWith(".zip") || name.endsWith(".rkhb"))
+            }
             .map { obj ->
                 S3BackupItem(
                     key = obj.key,
@@ -69,13 +74,14 @@ class S3Sync(
     }
 
     suspend fun restoreFromS3(config: S3Config, item: S3BackupItem, password: String) = withContext(Dispatchers.IO) {
+        val key = requireBackupKey(config, item.key)
         val client = getS3Client(config)
         val backupFile = File.createTempFile("restore-", ".zip", context.cacheDir)
 
         try {
             // Download backup file directly to file to avoid OOM
             Log.i(TAG, "Downloading remote backup")
-            client.downloadObjectToFile(item.key, backupFile).getOrThrow()
+            client.downloadObjectToFile(key, backupFile).getOrThrow()
 
             Log.i(TAG, "restoreFromS3: Downloaded ${backupFile.length().fileSizeToString()}")
 
@@ -91,9 +97,20 @@ class S3Sync(
     }
 
     suspend fun deleteS3BackupFile(config: S3Config, item: S3BackupItem) = withContext(Dispatchers.IO) {
+        val key = requireBackupKey(config, item.key)
         val client = getS3Client(config)
-        client.deleteObject(item.key).getOrThrow()
+        client.deleteObject(key).getOrThrow()
         Log.i(TAG, "Remote backup deleted")
+    }
+
+    private fun requireBackupKey(config: S3Config, key: String): String {
+        val prefix = config.backupPrefix()
+        val name = key.removePrefix(prefix)
+        require(key.startsWith(prefix) && '/' !in name && name.startsWith("backup_") &&
+            (name.endsWith(".zip") || name.endsWith(".rkhb"))) {
+            "S3 backup object is outside the configured backup path"
+        }
+        return key
     }
 
     suspend fun prepareBackupFile(config: S3Config, password: String): File = backupManager.createBackup(
