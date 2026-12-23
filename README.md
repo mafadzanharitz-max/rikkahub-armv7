@@ -8,6 +8,10 @@
   **A dedicated home for 32-bit ARMv7 devices** 💙💜
 </p>
 
+<p align="center">
+  English | [简体中文](README_ZH_CN.md) | [繁體中文](README_ZH_TW.md)
+</p>
+
 **RikkaHub ARMv7** is an independently maintained Android project focused on adapting and maintaining RikkaHub for **32-bit ARMv7 devices**.
 
 ### ✨ RikkaHub at a glance
