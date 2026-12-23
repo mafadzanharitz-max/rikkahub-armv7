@@ -1,98 +1,73 @@
-<div align="center">
-  <img src="docs/icon.png" alt="App 圖標" width="100" />
-  <h1>RikkaHub</h1>
+# 🤖 RikkaHub ARMv7 🦾
 
-一個原生Android LLM 聊天客戶端，支持切換不同的供應商進行聊天 🤖💬
+<p align="center">
+  <img src="docs/rikkahub-armv7-icon.svg" alt="RikkaHub ARMv7 自訂圖示" width="192" />
+</p>
 
-點擊加入我們的Discord伺服器 👉 [【RikkaHub】](https://discord.gg/9weBqxe5c4)
+<p align="center">
+  **專為 32 位元 ARMv7 裝置打造的獨立專案** 💙💜
+</p>
 
-[English](README.md) | 繁體中文 | [简体中文](README_ZH_CN.md)
+<p align="center">
+  [English](README.md) | [简体中文](README_ZH_CN.md) | 繁體中文
+</p>
 
-</div>
+**RikkaHub ARMv7** 是一個由社群獨立維護的 Android 專案，專注於將 RikkaHub 適配並維護於 **32 位元 ARMv7 裝置**。
 
-<div align="center">
-  <img src="docs/img/poster.png" alt="RikkaHub" width="800" />
-</div>
+### ✨ RikkaHub 功能一覽
 
-## 🚀 下載
+- 🤖 **AI 聊天** — 與受支援的 AI 服務供應商進行對話
+- 🧠 **RikkaHub Intelligence** — 內建研究與搜尋功能
+- 🔌 **模型供應商與整合** — 連接受支援的模型供應商與服務
+- 🔍 **網頁搜尋** — 從網路取得資訊
+- 🧩 **MCP 與 A2A** — 可擴充的工具與代理整合
+- 🛡️ **安全性** — 為受支援的網路與整合流程提供安全防護
+- 📱 **Android** — 原生 Android 應用程式
+- 🦾 **ARMv7** — 專為 32 位元裝置提供相容性維護
 
-🔗 [前往官網下載](https://rikka-ai.com/download)（推薦）
+本儲存庫是**獨立的 GitHub 儲存庫，並非 GitHub Fork**。本儲存庫擁有獨立的提交歷史、開發流程與發布方向。不過，本專案是以原版 RikkaHub 為基礎開發；儲存庫獨立並不代表可以忽略原始作品的署名、授權條款及相關規定。
 
-🔗 [前往 Google Play 下載](https://play.google.com/store/apps/details?id=me.rerere.rikkahub)
+## 🌱 原始專案與署名
 
-> [!WARNING]
-> RikkaHub 存在許多 fork 版本，fork 版本出現問題與 RikkaHub 無關，請謹慎使用 fork 版本，避免隱私洩露或者過度索要權限問題。
+RikkaHub ARMv7 是以原開發者建立的原版 **RikkaHub** 專案為基礎。
 
-## 💖 贊助商
+- **原始原始碼儲存庫：** https://github.com/rikkahub/rikkahub
+- **原始專案：** RikkaHub — 支援多種 LLM 供應商的 Android AI 聊天應用程式
+- **本專案的貢獻：** ARMv7 專項適配、相容性維護，以及面向裝置的改進
 
-| 贊助商 | 介紹 |
-|:---:|:---|
-| <img src="docs/sponsors/sta1n.png" alt="STA1N API" width="50" /><br /><b><a href="https://sta1n.ai">STA1N API🍪</a></b> | 感謝<a href="https://sta1n.ai">STA1N API</a>對本項目的贊助！主營 RP 的站。 |
-| <img src="docs/sponsors/api-mart.png" alt="APIMart" width="50" /><br /><b><a href="https://go.apimart.ai/gh-rikkahub">APIMart</a></b> | 感謝 APIMart 贊助了本專案！APIMart 是專注 AI 圖片/影片生成的低價 API 平台，GPT-Image-2 低至 $0.006/張，1 美元可出圖 160+ 張。圖片、影片一套非同步 API 通吃，提交任務拿 ID、回呼取結果，批次生成萬張不逾時、換模型不改程式碼。按量付費、無月費，透過<a href="https://go.apimart.ai/gh-rikkahub">此註冊連結</a>註冊即可開始使用。 |
-| <img src="docs/sponsors/suixiang.jpg" alt="隨想AI網關" width="50" /><br /><b>隨想AI網關</b> | 感謝隨想AI網關對本項目的贊助！隨想AI網關 是一家可靠高效的 API 中繼服務提供商，提供 Claude、Codex、Gemini 等的中繼服務。注重隱私的中轉站·無數據倒賣·無模型摻水，隱私，透明，極速售後。新帳戶註冊每日簽到就送 0.5 元測試額度，儲值額度 1:1，無需訂閱，按量付費。多線路冗餘、跨區域容災、自動故障切換，長鏈路 SSE 不中斷。99.9% 可用性，關鍵呼叫從不掉隊。 |
-| <img src="docs/sponsors/maru.png" alt="MaruCode" width="50" /><br /><b><a href="https://api.muteki.site/register?aff=Rikkahub&promo=Rikkahub">MaruCode</a></b> | <b><a href="https://api.muteki.site/register?aff=Rikkahub&promo=Rikkahub">MaruCode</a></b> 是一家偶爾做做慈善的小破站 API，自營號池，主要提供 Codex、Claude Code、GPT Image 等主流模型，支援 Websocket 協定，明碼標價(Codex 0.25x, CC 1.5x)，透明匯率(1:1)，<a href="https://api.muteki.site/register?aff=Rikkahub&promo=Rikkahub">新用戶註冊送 2 刀</a>。<a href="https://images-2.muteki.site">生图工作台🖼️</a> |
-| <img src="docs/sponsors/naapi.png" alt="鈉API" width="50" /><br /><b><a href="https://naapi.cc/register?aff=rikkahub">鈉API</a></b> | 感謝<a href="https://naapi.cc/register?aff=rikkahub">鈉API</a>對本項目的贊助！鈉API（naapi.cc）是 OpenAI 相容的 LLM 閘道，以優惠價格提供 OpenAI、Anthropic、Google 等 300+ 模型存取。一個 base URL 加一個 key 即可接入；多線路冗餘、自動故障切換，長鏈路 SSE 不中斷；按量付費、儲值額度 1:1，無訂閱、無隱藏加價。 |
+請前往原始儲存庫了解上游原始碼、專案歷史與原始專案資訊。必須依照適用授權保留原有著作權聲明與授權聲明。本專案依據 GNU Affero General Public License v3.0（AGPL-3.0）發布；授權全文請參閱 [LICENSE](LICENSE)。散布修改版本時，必須遵守適用授權的要求。
 
-## ✨ 功能特色
+## 📱 ARMv7 專案範圍
 
-- 🎨 現代化安卓APP設計（Material 3 Expressive / 預測性返回）
-- 📦 工作區：基於 proot 的 Linux 智能體環境
-- 📱 Phone Use：讓 AI 操控手機
-- 🎬 媒體生成（圖片、影片）
-- 🔄 多種類型的供應商支持，自定義 API / URL / 模型（目前支持 OpenAI、Google、Anthropic）
-- 🖥️ Web多端訪問支持
-- 🛠️ MCP 與 Skills 支持
-- 📝 Markdown 渲染（支持代碼高亮、數學公式、表格、Mermaid）
-- 🔍 搜尋功能（Exa、Tavily、Zhipu、LinkUp、Brave、Perplexity、..）
-- 🧩 Prompt 變量（模型名稱、時間等）
-- 🤳 二維碼導出和導入提供商
-- 🤖 智能體自定義
-- 🧠 基於檔案的記憶
-- 📝 AI翻譯
-- 🌐 自定義HTTP請求頭和請求體
-- 💌 SillyTavern 角色卡匯入
+- **CPU 架構：** `armeabi-v7a`（32 位元 ARMv7）
+- **Android 相容目標：** Android 8.1（API 27）
+- **應用程式識別：** 保留既有應用程式套件名稱 `me.rerere.rikkahub` 與安裝相容性
+- **執行穩定性：** 優先確保舊款 32 位元 Android 裝置上的穩定運作
+- **建置與發布：** 維護 ARMv7 專用建置與發布工作流程
 
-## ✨ 開發
+開發決策以相容性、穩定性，以及在受支援 ARMv7 硬體上的實際運作表現為優先。🛠️
 
-> [!IMPORTANT]
-> 本項目不接受 Pull Request（PR）。
+## 🧰 程式語言
 
-本項目使用[Android Studio](https://developer.android.com/studio)開發。
+原版 RikkaHub 原始碼儲存庫的 GitHub 語言統計包含以下程式與網頁技術：
 
-技術棧文檔:
+- **Kotlin** — Android 應用程式的主要開發語言
+- **TypeScript** — 應用程式與前端邏輯
+- **Java** — JVM 與 Android 元件
+- **CSS** — 介面樣式
+- **HTML** — 標記語言
 
-- [Kotlin](https://kotlinlang.org/) (開發語言)
-- [Koin](https://insert-koin.io/) (依賴注入)
-- [Jetpack Compose](https://developer.android.com/jetpack/compose) (UI 框架)
-- [DataStore](https://developer.android.com/topic/libraries/architecture/datastore?hl=zh-cn#preferences-datastore) (
-  偏好數據存儲)
-- [Room](https://developer.android.com/training/data-storage/room) (數據庫)
-- [Coil](https://coil-kt.github.io/coil/) (圖片加載)
-- [Material 3 Expressive](https://m3.material.io/) (UI 設計)
-- [Navigation 3](https://developer.android.com/guide/navigation/navigation-3) (導航)
-- [Okhttp](https://square.github.io/okhttp/) (HTTP 客戶端)
-- [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) (Json序列化)
+此清單反映原始碼儲存庫的語言分類；隨著程式碼演進，這些語言在 ARMv7 儲存庫中的使用比例與用途可能有所不同。
 
-> [!TIP]
-> 你需要在 `app` 資料夾下添加 `google-services.json` 檔案才能構建應用。
+## 💙 支持原開發者
 
-## 💰 捐贈
+為了感謝並支持原版 RikkaHub 專案，可以透過以下方式直接向原開發者捐款：
 
-* [Ko-fi](https://ko-fi.com/reovodev)
-* [愛發電](https://afdian.com/a/reovo)
+- [Ko-fi — reovodev](https://ko-fi.com/reovodev)
+- [愛發電 (Afdian) — reovo](https://afdian.com/a/reovo)
 
-## ⭐ Star History
+以上皆為原開發者的捐款連結，並不代表對任何第三方 API 服務供應商的贊助或背書。
 
-如果喜歡這個項目，請給個Star ⭐
+## 🏡 專案獨立性
 
-<a href="https://www.star-history.com/?type=date&repos=re-ovo%2Frikkahub">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=re-ovo/rikkahub&type=date&theme=dark&legend=top-left&sealed_token=qSytWeq7LkzQQViTjK0MYlvvA_qkfuwjOxOqgbRpLUZZwok5rO6LXhpVL7Mq-q3o89BfKpzE7g66BCy18H6eiqTsD8czD0J-HejLqmHy-npcvCTHu11wZw" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=re-ovo/rikkahub&type=date&legend=top-left&sealed_token=qSytWeq7LkzQQViTjK0MYlvvA_qkfuwjOxOqgbRpLUZZwok5rO6LXhpVL7Mq-q3o89BfKpzE7g66BCy18H6eiqTsD8czD0J-HejLqmHy-npcvCTHu11wZw" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=re-ovo/rikkahub&type=date&legend=top-left&sealed_token=qSytWeq7LkzQQViTjK0MYlvvA_qkfuwjOxOqgbRpLUZZwok5rO6LXhpVL7Mq-q3o89BfKpzE7g66BCy18H6eiqTsD8czD0J-HejLqmHy-npcvCTHu11wZw" />
- </picture>
-</a>
-
-## 📄 許可證
-
-本項目基於 [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0) 開源。
+RikkaHub ARMv7 在本儲存庫中獨立維護。ARMv7 專項修改、相容性工作與版本發布均由本儲存庫管理，同時持續重視對原版 RikkaHub 的署名，以及遵守適用授權義務。
