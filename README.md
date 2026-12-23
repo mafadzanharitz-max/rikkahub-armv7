@@ -26,6 +26,27 @@ Development in this repository is specifically focused on:
 
 Changes should prioritize compatibility, stability, and practical operation on ARMv7 hardware.
 
+## Programming Languages
+
+The upstream RikkaHub repository identifies the following programming and web technologies in its GitHub language breakdown:
+
+- **Kotlin** — primary Android application language
+- **TypeScript** — web application and frontend logic
+- **Java** — JVM and Android components
+- **CSS** — web interface styling
+- **HTML** — web interface markup
+
+The list reflects the upstream repository's language classification; exact proportions may change as the source evolves.
+
+## Support the Original Developer
+
+If you would like to support the original RikkaHub project, donations can be made directly to its original developer:
+
+- [Ko-fi — reovodev](https://ko-fi.com/reovodev)
+- [爱发电 (Afdian) — reovo](https://afdian.com/a/reovo)
+
+These links support the original project developer and are not sponsorships or endorsements of third-party API providers.
+
 ## Project Relationship
 
 RikkaHub ARMv7 follows the original RikkaHub project as its upstream source while maintaining a distinct, architecture-specific development direction.
