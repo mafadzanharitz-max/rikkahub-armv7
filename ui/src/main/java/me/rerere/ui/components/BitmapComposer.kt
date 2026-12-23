@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import kotlin.math.roundToInt
 
 private val MAX_HEIGHT = 10000.dp
@@ -50,6 +51,7 @@ class BitmapComposer(private val mainScope: CoroutineScope) {
         width: Dp? = null,
         height: Dp? = null,
         screenDensity: Density,
+        maxBitmapPixels: Long? = null,
         content: @Composable () -> Unit
     ): Bitmap = suspendCancellableCoroutine { continuation ->
         mainScope.launch {
@@ -132,13 +134,24 @@ class BitmapComposer(private val mainScope: CoroutineScope) {
                     val actualHeight = composeViewContainer.measuredHeight
                     composeViewContainer.layout(0, 0, actualWidth, actualHeight)
 
-                    val bitmap = composeView.drawToBitmap() // layout finished, draw to bitmap
-                    continuation.resume(bitmap) // notify the caller with the bitmap
-
-                    // Step 6: Clean up - remove the container
-                    decorView.removeView(composeViewContainer)
+                    try {
+                        val pixelCount = actualWidth.toLong() * actualHeight.toLong()
+                        if (maxBitmapPixels != null && pixelCount > maxBitmapPixels) {
+                            throw BitmapSizeLimitExceededException()
+                        }
+                        val bitmap = composeView.drawToBitmap() // layout finished, draw to bitmap
+                        if (continuation.isActive) continuation.resume(bitmap) else bitmap.recycle()
+                    } catch (error: Throwable) {
+                        if (continuation.isActive) continuation.resumeWithException(error)
+                    } finally {
+                        // Always detach the temporary view, including size-limit and draw failures.
+                        decorView.removeView(composeViewContainer)
+                    }
                 }, 100) // delay to allow ComposeView to finish rendering
             }
         }
     }
 }
+
+/** Raised before bitmap allocation when a rendered export exceeds its memory budget. */
+class BitmapSizeLimitExceededException : IllegalStateException("Image export exceeds the safe bitmap size")

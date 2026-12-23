@@ -112,6 +112,10 @@ import me.rerere.rikkahub.ui.context.LocalSettings
 import me.rerere.ui.toast.rememberToasterState
 import me.rerere.rikkahub.ui.context.LocalToaster
 import me.rerere.rikkahub.ui.theme.RikkahubTheme
+import me.rerere.rikkahub.ui.theme.ChatFontProvider
+import me.rerere.rikkahub.ui.theme.LocalChatFontFamily
+import me.rerere.rikkahub.ui.theme.rememberChatFontFamily
+import androidx.compose.ui.text.font.FontFamily
 import me.rerere.rikkahub.utils.getActivity
 import me.rerere.rikkahub.utils.JsonInstantPretty
 import me.rerere.rikkahub.utils.jsonPrimitiveOrNull
@@ -133,6 +137,8 @@ private enum class ChatExportFormat(
 }
 
 private enum class ChatExportAction { Save, Share }
+
+private const val MAX_CHAT_EXPORT_BITMAP_PIXELS = 8_000_000L
 
 /**
  * 先选格式和选项，再决定「保存」（系统另存为，用户挑位置）还是「分享」（系统分享面板）。
@@ -174,7 +180,12 @@ fun ChatExportSheet(
                 )
             }.onFailure {
                 it.printStackTrace()
-                toaster.show(context.getString(R.string.chat_page_export_failed, it.message.orEmpty()), type = ToastType.Error)
+                val message = if (it is me.rerere.ui.components.BitmapSizeLimitExceededException) {
+                    context.getString(R.string.chat_page_export_image_too_large)
+                } else {
+                    context.getString(R.string.chat_page_export_failed, it.message.orEmpty())
+                }
+                toaster.show(message, type = ToastType.Error)
             }
         }
     }
@@ -516,6 +527,7 @@ private suspend fun writeImageExport(
         activity = activity,
         width = 540.dp,
         screenDensity = density,
+        maxBitmapPixels = MAX_CHAT_EXPORT_BITMAP_PIXELS,
         content = {
             CompositionLocalProvider(LocalSettings provides settings) {
                 ExportedChatImage(
@@ -596,12 +608,14 @@ private fun ExportedChatImage(
                     }
 
                     // Messages
-                    messages.forEachIndexed { index, message ->
-                        ExportedChatMessage(
-                            message = message,
-                            options = options,
-                            prevMessage = messages.getOrNull(index - 1)
-                        )
+                    ChatFontProvider(LocalSettings.current.displaySetting) {
+                        messages.forEachIndexed { index, message ->
+                            ExportedChatMessage(
+                                message = message,
+                                options = options,
+                                prevMessage = messages.getOrNull(index - 1)
+                            )
+                        }
                     }
 
                     // Watermark
@@ -643,6 +657,14 @@ private fun ExportedChatMessage(
         else -> "AI"
     }
     val groupedParts = remember(parts) { parts.groupMessageParts() }
+    val chatFontFamily = LocalChatFontFamily.current ?: rememberChatFontFamily(settings.displaySetting)
+    val fontSizeRatio = settings.displaySetting.fontSizeRatio
+    val bodyMedium = MaterialTheme.typography.bodyMedium
+    val textStyle = bodyMedium.copy(
+        fontSize = bodyMedium.fontSize * fontSizeRatio,
+        lineHeight = bodyMedium.lineHeight * fontSizeRatio,
+        fontFamily = chatFontFamily,
+    )
     val messageContent: @Composable () -> Unit = {
         Column(
             modifier = Modifier
@@ -663,7 +685,9 @@ private fun ExportedChatMessage(
                                     is ThinkingStep.ReasoningStep -> {
                                         ExportedReasoningStep(
                                             reasoning = step.reasoning,
-                                            expanded = options.expandReasoning
+                                            expanded = options.expandReasoning,
+                                            fontFamily = chatFontFamily,
+                                            fontSizeRatio = fontSizeRatio,
                                         )
                                     }
 
@@ -693,7 +717,7 @@ private fun ExportedChatMessage(
                         when (val part = block.part) {
                             is UIMessagePart.Text -> {
                                 if (part.text.isNotBlank()) {
-                                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
+                                    ProvideTextStyle(textStyle) {
                                         if (message.role == MessageRole.USER) {
                                             Card(
                                                 shape = MaterialTheme.shapes.medium,
@@ -805,8 +829,16 @@ private fun ExportedChatMessage(
 @Composable
 private fun ChainOfThoughtScope.ExportedReasoningStep(
     reasoning: UIMessagePart.Reasoning,
-    expanded: Boolean
+    expanded: Boolean,
+    fontFamily: FontFamily,
+    fontSizeRatio: Float,
 ) {
+    val bodySmall = MaterialTheme.typography.bodySmall
+    val reasoningTextStyle = bodySmall.copy(
+        fontSize = bodySmall.fontSize * fontSizeRatio,
+        lineHeight = bodySmall.lineHeight * fontSizeRatio,
+        fontFamily = fontFamily,
+    )
     val duration = reasoning.finishedAt?.let { endTime ->
         endTime - reasoning.createdAt
     } ?: (kotlin.time.Clock.System.now() - reasoning.createdAt)
@@ -844,7 +876,7 @@ private fun ChainOfThoughtScope.ExportedReasoningStep(
         content = {
             MarkdownBlock(
                 content = reasoning.reasoning,
-                style = MaterialTheme.typography.bodySmall,
+                style = reasoningTextStyle,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
