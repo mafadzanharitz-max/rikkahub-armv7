@@ -28,6 +28,7 @@ class WorkspaceFileSystemImportTest {
     @Test
     fun createsNestedDirectoryWithoutEscapingRoot() {
         val root = temporaryFolder.newFolder("workspace")
+        File(root, "notes").mkdir()
         val fileSystem = WorkspaceFileSystem()
 
         val entry = fileSystem.createDirectory(root, "notes/archive")
