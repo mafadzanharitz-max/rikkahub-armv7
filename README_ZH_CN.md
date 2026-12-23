@@ -9,7 +9,9 @@
 </p>
 
 <p align="center">
-  [English](README.md) | 简体中文 | [繁體中文](README_ZH_TW.md)
+  <a href="README.md">English</a> |
+  <a href="README_ZH_CN.md">简体中文</a> |
+  <a href="README_ZH_TW.md">繁體中文</a>
 </p>
 
 **RikkaHub ARMv7** 是一个由社区独立维护的 Android 项目，专注于将 RikkaHub 适配并维护在 **32 位 ARMv7 设备**上。
