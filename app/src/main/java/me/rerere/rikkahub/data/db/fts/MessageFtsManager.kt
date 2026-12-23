@@ -153,7 +153,7 @@ class MessageFtsManager(private val database: AppDatabase) : ConversationMessage
     override suspend fun resetIfOnlyIndexCorrupt(): Boolean = withContext(Dispatchers.IO) {
         val problems = try {
             db.query("PRAGMA quick_check").use { cursor ->
-                buildList { while (cursor.moveToNext()) add(cursor.getString(0)) }
+                buildList<String> { while (cursor.moveToNext()) add(cursor.getString(0)) }
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
