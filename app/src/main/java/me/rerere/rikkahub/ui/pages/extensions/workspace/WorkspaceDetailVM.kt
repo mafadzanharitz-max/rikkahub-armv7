@@ -44,6 +44,7 @@ class WorkspaceDetailVM(
 
     private var pendingExport: Pair<WorkspaceStorageArea, List<WorkspaceFileEntry>>? = null
     private var indexingJob: Job? = null
+    private var importJob: Job? = null
 
     fun indexFile(entry: WorkspaceFileEntry) {
         if (entry.isDirectory || indexingJob?.isActive == true) return
@@ -249,14 +250,14 @@ class WorkspaceDetailVM(
     }
 
     fun importFiles(uris: List<Uri>, resolver: ContentResolver) {
-        if (uris.isEmpty()) return
+        if (uris.isEmpty() || importJob?.isActive == true) return
         if (uris.size > 100) {
             _state.update { it.copy(error = "Select no more than 100 files at a time") }
             return
         }
         val area = state.value.area
         val destinationPath = state.value.path
-        viewModelScope.launch {
+        importJob = viewModelScope.launch {
             var imported = 0
             val failures = mutableListOf<String>()
             _state.update { it.copy(error = null, knowledgeStatus = "Importing ${uris.size} files…") }
@@ -302,7 +303,7 @@ class WorkspaceDetailVM(
                 _state.update {
                     it.copy(
                         knowledgeStatus = "Imported $imported/${uris.size} files",
-                        error = failures.take(8).takeIf { it.isNotEmpty() }?.joinToString("\\n"),
+                        error = failures.take(8).takeIf { it.isNotEmpty() }?.joinToString("\n"),
                     )
                 }
             } finally {
