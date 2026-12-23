@@ -136,7 +136,8 @@ class BitmapComposer(private val mainScope: CoroutineScope) {
 
                     try {
                         val pixelCount = actualWidth.toLong() * actualHeight.toLong()
-                        if (maxBitmapPixels != null && pixelCount > maxBitmapPixels) {
+                        val reachedHeightLimit = height == null && actualHeight >= contentHeightInPixels
+                        if (maxBitmapPixels != null && (pixelCount > maxBitmapPixels || reachedHeightLimit)) {
                             throw BitmapSizeLimitExceededException()
                         }
                         val bitmap = composeView.drawToBitmap() // layout finished, draw to bitmap
