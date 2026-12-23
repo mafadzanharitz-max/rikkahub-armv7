@@ -232,6 +232,85 @@ class WorkspaceDetailVM(
         }
     }
 
+    fun createDirectory(name: String) {
+        val area = state.value.area
+        val parentPath = state.value.path
+        viewModelScope.launch {
+            try {
+                repository.createDirectory(id, area, parentPath, name)
+                _state.update { it.copy(error = null, knowledgeStatus = "Created folder: ${name.trim()}") }
+                refresh()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _state.update { it.copy(error = error.message ?: "Create folder failed") }
+            }
+        }
+    }
+
+    fun importFiles(uris: List<Uri>, resolver: ContentResolver) {
+        if (uris.isEmpty()) return
+        if (uris.size > 100) {
+            _state.update { it.copy(error = "Select no more than 100 files at a time") }
+            return
+        }
+        val area = state.value.area
+        val destinationPath = state.value.path
+        viewModelScope.launch {
+            var imported = 0
+            val failures = mutableListOf<String>()
+            _state.update { it.copy(error = null, knowledgeStatus = "Importing ${uris.size} files…") }
+            try {
+                uris.forEach { uri ->
+                    try {
+                        val fileName = withContext(Dispatchers.IO) {
+                            resolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                                if (cursor.moveToFirst()) cursor.getString(0) else null
+                            } ?: uri.lastPathSegment
+                        }.orEmpty().substringAfterLast('/').substringAfterLast('\\')
+                            .filterNot { it.code < 0x20 || it.code == 0x7f }
+                            .take(255)
+                            .ifBlank { "imported_file" }
+                        require(fileName != "." && fileName != "..") { "Invalid file name" }
+                        val input = withContext(Dispatchers.IO) { resolver.openInputStream(uri) }
+                            ?: error("Unable to open selected document")
+                        val entry = input.use {
+                            repository.importFile(
+                                id = id,
+                                area = area,
+                                destinationPath = destinationPath,
+                                fileName = fileName,
+                                inputStream = it,
+                            )
+                        }
+                        imported++
+                        if (isSupportedKnowledgeFileName(entry.name)) {
+                            try {
+                                knowledgeLifecycleCoordinator.indexWorkspaceFile(id, area, entry)
+                            } catch (error: CancellationException) {
+                                throw error
+                            } catch (error: Exception) {
+                                failures += "${entry.name}: imported, but indexing failed (${error.message ?: "unknown error"})"
+                            }
+                        }
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        failures += "${uri.lastPathSegment ?: "document"}: ${error.message ?: "import failed"}"
+                    }
+                }
+                _state.update {
+                    it.copy(
+                        knowledgeStatus = "Imported $imported/${uris.size} files",
+                        error = failures.take(8).takeIf { it.isNotEmpty() }?.joinToString("\\n"),
+                    )
+                }
+            } finally {
+                refresh()
+            }
+        }
+    }
+
     fun importFile(inputStream: InputStream, fileName: String) {
         val area = state.value.area
         val destinationPath = state.value.path

@@ -496,6 +496,22 @@ class WorkspaceRepository(
         inputStream: InputStream,
     ): WorkspaceFileEntry = withBackend(id) { it.importFile(area, destinationPath, fileName, inputStream) }
 
+    suspend fun createDirectory(
+        id: String,
+        area: WorkspaceStorageArea,
+        parentPath: String,
+        name: String,
+    ): WorkspaceFileEntry {
+        val safeName = name.trim()
+        require(safeName.isNotBlank() && safeName != "." && safeName != ".." &&
+            '/' !in safeName && '\\' !in safeName && safeName.length <= 255 &&
+            safeName.none { it.code < 0x20 || it.code == 0x7f }) {
+            "Folder name is invalid"
+        }
+        val path = listOf(parentPath.trim('/'), safeName).filter { it.isNotBlank() }.joinToString("/")
+        return withBackend(id) { it.createDirectory(area, path) }
+    }
+
     /** 宿主机上可直接访问的文件; 没有本地落点的工作区返回 null */
     suspend fun resolveFile(
         id: String,

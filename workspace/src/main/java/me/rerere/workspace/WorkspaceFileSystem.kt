@@ -28,6 +28,16 @@ class WorkspaceFileSystem(
             .map { it.toEntry(root) }
     }
 
+    fun createDirectory(root: File, path: String): WorkspaceFileEntry {
+        require(path.isNotBlank() && path != ".") { "Refusing to create the workspace root" }
+        val directory = resolvePath(root, path)
+        require(directory != root.canonicalFile) { "Refusing to create the workspace root" }
+        require(!directory.exists()) { "Directory already exists: $path" }
+        require(directory.parentFile?.isDirectory == true) { "Parent directory does not exist: $path" }
+        java.nio.file.Files.createDirectory(directory.toPath())
+        return directory.toEntry(root)
+    }
+
     fun readText(root: File, path: String, charset: Charset = StandardCharsets.UTF_8): String {
         val file = resolvePath(root, path)
         require(file.exists()) { "File does not exist: $path" }

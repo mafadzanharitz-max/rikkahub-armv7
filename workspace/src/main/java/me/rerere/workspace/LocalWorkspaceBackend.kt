@@ -22,6 +22,12 @@ class LocalWorkspaceBackend(
             manager.listFiles(root, path, area, extraMounts)
         }
 
+    override fun createDirectory(area: WorkspaceStorageArea, path: String): WorkspaceFileEntry =
+        manager.withRootfsLease(root) {
+            manager.ensureWorkspace(root)
+            manager.createDirectory(root, path, area, extraMounts)
+        }
+
     override fun readText(path: String): String =
         manager.withRootfsLease(root) { manager.ensureWorkspace(root); manager.readText(root, path) }
 

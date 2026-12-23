@@ -21,6 +21,9 @@ interface WorkspaceBackend {
 
     fun listFiles(area: WorkspaceStorageArea, path: String): List<WorkspaceFileEntry>
 
+    /** Create one directory inside the selected storage area; the path must not be the area root. */
+    fun createDirectory(area: WorkspaceStorageArea, path: String): WorkspaceFileEntry
+
     /** 读取文件区内的文本, 自带大小保护 */
     fun readText(path: String): String
 

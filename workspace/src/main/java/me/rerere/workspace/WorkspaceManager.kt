@@ -233,6 +233,34 @@ class WorkspaceManager(
         }
     }
 
+    fun createDirectory(
+        root: String,
+        path: String,
+        area: WorkspaceStorageArea = WorkspaceStorageArea.FILES,
+        extraMounts: List<WorkspaceBindMount> = emptyList(),
+    ): WorkspaceFileEntry {
+        require(path.isNotBlank() && path != ".") { "Refusing to create the workspace root" }
+        if (area == WorkspaceStorageArea.FILES) {
+            return fileSystem.createDirectory(filesDir(root), path)
+        }
+        requireMountsAvailable(extraMounts)
+        val segments = ArrayDeque<String>()
+        path.replace('\\', '/').split('/').forEach { segment ->
+            when (segment) {
+                "", "." -> Unit
+                ".." -> {
+                    require(segments.isNotEmpty()) { "Path escapes RootFS root: $path" }
+                    segments.removeLast()
+                }
+                else -> segments.addLast(segment)
+            }
+        }
+        val relativePath = segments.joinToString("/")
+        require(relativePath.isNotBlank()) { "Refusing to create the RootFS root" }
+        val location = resolveRootfsPath(root, "/$relativePath", extraMounts)
+        return fileSystem.createDirectory(location.rootDir, location.relativePath).copy(path = relativePath)
+    }
+
     fun readText(
         root: String,
         path: String,

@@ -163,19 +163,13 @@ fun WorkspaceDetailPage(id: String) {
     var deleteTarget by remember { mutableStateOf<WorkspaceFileEntry?>(null) }
     var showInstallDialog by remember { mutableStateOf(false) }
     var previewImageUri by remember { mutableStateOf<String?>(null) }
+    var showCreateFolderDialog by remember { mutableStateOf(false) }
+    var newFolderName by rememberSaveable { mutableStateOf("") }
     val context = LocalContext.current
     val filePicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        val fileName = context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                if (nameIndex >= 0) cursor.getString(nameIndex) else null
-            } else null
-        } ?: uri.lastPathSegment ?: "imported_file"
-        val inputStream = context.contentResolver.openInputStream(uri) ?: return@rememberLauncherForActivityResult
-        vm.importFile(inputStream, fileName)
+        contract = ActivityResultContracts.OpenMultipleDocuments(),
+    ) { uris ->
+        if (uris.isNotEmpty()) vm.importFiles(uris, context.contentResolver)
     }
     var exportTarget by remember { mutableStateOf<WorkspaceFileEntry?>(null) }
     val exportLauncher = rememberLauncherForActivityResult(
@@ -210,10 +204,16 @@ fun WorkspaceDetailPage(id: String) {
                 navigationIcon = { BackButton() },
                 actions = {
                     if (onFilesTab) {
+                        IconButton(onClick = { showCreateFolderDialog = true }) {
+                            Icon(
+                                HugeIcons.Folder01,
+                                contentDescription = stringResource(R.string.workspace_detail_create_folder),
+                            )
+                        }
                         IconButton(onClick = { filePicker.launch(arrayOf("*/*")) }) {
                             Icon(
                                 HugeIcons.FileImport,
-                                contentDescription = stringResource(R.string.workspace_detail_import_file),
+                                contentDescription = stringResource(R.string.workspace_detail_import_files),
                             )
                         }
                     }
@@ -383,6 +383,37 @@ fun WorkspaceDetailPage(id: String) {
             confirmButton = {
                 TextButton(onClick = vm::dismissSettingsError) {
                     Text(stringResource(R.string.common_confirm))
+                }
+            },
+        )
+    }
+
+    if (showCreateFolderDialog) {
+        AlertDialog(
+            onDismissRequest = { showCreateFolderDialog = false; newFolderName = "" },
+            title = { Text(stringResource(R.string.workspace_detail_create_folder)) },
+            text = {
+                OutlinedTextField(
+                    value = newFolderName,
+                    onValueChange = { newFolderName = it },
+                    label = { Text(stringResource(R.string.workspace_detail_folder_name)) },
+                    singleLine = true,
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = newFolderName.isNotBlank(),
+                    onClick = {
+                        val name = newFolderName
+                        showCreateFolderDialog = false
+                        newFolderName = ""
+                        vm.createDirectory(name)
+                    },
+                ) { Text(stringResource(R.string.confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCreateFolderDialog = false; newFolderName = "" }) {
+                    Text(stringResource(R.string.cancel))
                 }
             },
         )

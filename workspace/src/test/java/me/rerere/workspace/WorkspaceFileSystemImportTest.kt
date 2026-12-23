@@ -26,6 +26,37 @@ class WorkspaceFileSystemImportTest {
     }
 
     @Test
+    fun createsNestedDirectoryWithoutEscapingRoot() {
+        val root = temporaryFolder.newFolder("workspace")
+        val fileSystem = WorkspaceFileSystem()
+
+        val entry = fileSystem.createDirectory(root, "notes/archive")
+
+        assertEquals("notes/archive", entry.path)
+        org.junit.Assert.assertTrue(File(root, "notes/archive").isDirectory)
+    }
+
+    @Test
+    fun refusesToCreateWorkspaceRoot() {
+        val root = temporaryFolder.newFolder("workspace")
+        val fileSystem = WorkspaceFileSystem()
+
+        assertThrows(IllegalArgumentException::class.java) {
+            fileSystem.createDirectory(root, "..")
+        }
+    }
+
+    @Test
+    fun rejectsDirectoryPathEscapingRoot() {
+        val root = temporaryFolder.newFolder("workspace")
+        val fileSystem = WorkspaceFileSystem()
+
+        assertThrows(IllegalArgumentException::class.java) {
+            fileSystem.createDirectory(root, "../outside")
+        }
+    }
+
+    @Test
     fun rejectsOversizedImportWithoutLeavingPartialFile() {
         val root = temporaryFolder.newFolder("workspace")
         val fileSystem = WorkspaceFileSystem(WorkspaceConfig(maxImportBytes = 3))
