@@ -1,6 +1,7 @@
 package me.rerere.rikkahub.data.repository
 
 import android.database.sqlite.SQLiteBlobTooBigException
+import android.database.sqlite.SQLiteDatabaseCorruptException
 import android.util.Log
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
@@ -9,9 +10,14 @@ import androidx.paging.PagingSource
 import androidx.paging.map
 import androidx.room.withTransaction
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import me.rerere.ai.ui.UIMessage
 import me.rerere.rikkahub.data.datastore.ConversationSortOrder
@@ -46,6 +52,9 @@ class ConversationRepository(
         private const val PAGE_SIZE = 20
         private const val INITIAL_LOAD_SIZE = 40
     }
+
+    private val rebuildIndexMutex = Mutex()
+    private val indexRecoveryMutex = Mutex()
 
     suspend fun hasFileReference(fileUrl: String): Boolean =
         messageNodeDAO.hasFileReference(JsonInstant.encodeToString(fileUrl))
@@ -338,7 +347,7 @@ class ConversationRepository(
             )
             saveMessageNodes(conversation.id.toString(), conversation.messageNodes)
         }
-        messageFtsManager.indexConversation(conversation)
+        withIndexRecovery { messageFtsManager.indexConversation(conversation) }
     }
 
     suspend fun updateConversation(conversation: Conversation) {
@@ -357,12 +366,12 @@ class ConversationRepository(
                 previousNodes.unreadableIds,
             )
         }
-        messageFtsManager.indexConversation(conversation)
+        withIndexRecovery { messageFtsManager.indexConversation(conversation) }
     }
 
     suspend fun deleteConversation(conversation: Conversation) {
         val conversationId = conversation.id.toString()
-        messageFtsManager.deleteConversation(conversationId)
+        withIndexRecovery { messageFtsManager.deleteConversation(conversationId) }
         database.withTransaction {
             // 收藏表和会话没有外键，要单独删
             favoriteDAO.deleteNodeFavoritesOfConversation(conversationId)
@@ -387,24 +396,51 @@ class ConversationRepository(
         keyword: String,
         sort: MessageSearchSort = MessageSearchSort.RELEVANCE,
         assistantId: Uuid? = null,
-    ) = messageFtsManager.search(keyword, sort, assistantId?.let { listOf(it.toString()) })
+    ) = withIndexRecovery {
+        messageFtsManager.search(keyword, sort, assistantId?.let { listOf(it.toString()) })
+    }
 
     /** 只在 [assistantIds] 这些助手的对话里搜索 */
     suspend fun searchMessagesOfAssistants(keyword: String, assistantIds: Set<Uuid>) =
-        messageFtsManager.search(keyword, MessageSearchSort.RELEVANCE, assistantIds.map { it.toString() })
-
-    suspend fun rebuildAllIndexes(onProgress: (current: Int, total: Int) -> Unit = { _, _ -> }) {
-        messageFtsManager.deleteAll()
-        val allIds = conversationDAO.getAllIds()
-        val total = allIds.size
-        allIds.forEachIndexed { index, id ->
-            val entity = conversationDAO.getConversationById(id) ?: return@forEachIndexed
-            val nodes = loadMessageNodes(entity.id)
-            val conversation = conversationEntityToConversation(entity, nodes)
-            messageFtsManager.indexConversation(conversation)
-            onProgress(index + 1, total)
+        withIndexRecovery {
+            messageFtsManager.search(keyword, MessageSearchSort.RELEVANCE, assistantIds.map { it.toString() })
         }
+
+    /**
+     * FTS is derived data: recover it only when quick_check proves the primary database is intact.
+     * Rebuild before retrying the interrupted operation so cancellation cannot leave an empty index.
+     */
+    private suspend fun <T> withIndexRecovery(block: suspend () -> T): T = try {
+        block()
+    } catch (e: SQLiteDatabaseCorruptException) {
+        Log.e(TAG, "withIndexRecovery: FTS operation reported SQLITE_CORRUPT", e)
+        val recovered = withContext(NonCancellable + Dispatchers.IO) {
+            indexRecoveryMutex.withLock {
+                if (!messageFtsManager.resetIfOnlyIndexCorrupt()) {
+                    false
+                } else {
+                    rebuildAllIndexes()
+                    true
+                }
+            }
+        }
+        if (!recovered) throw e
+        block()
     }
+
+    suspend fun rebuildAllIndexes(onProgress: (current: Int, total: Int) -> Unit = { _, _ -> }) =
+        rebuildIndexMutex.withLock {
+            messageFtsManager.deleteAll()
+            val allIds = conversationDAO.getAllIds()
+            val total = allIds.size
+            allIds.forEachIndexed { index, id ->
+                val entity = conversationDAO.getConversationById(id) ?: return@forEachIndexed
+                val nodes = loadMessageNodes(entity.id)
+                val conversation = conversationEntityToConversation(entity, nodes)
+                messageFtsManager.indexConversation(conversation)
+                onProgress(index + 1, total)
+            }
+        }
 
     fun conversationToConversationEntity(conversation: Conversation): ConversationEntity {
         require(conversation.messageNodes.none { it.messages.any { message -> message.hasBase64Part() } })

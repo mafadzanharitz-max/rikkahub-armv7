@@ -1,5 +1,6 @@
 package me.rerere.rikkahub.data.db.fts
 
+import android.util.Log
 import androidx.room.withTransaction
 import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.Dispatchers
@@ -10,6 +11,8 @@ import me.rerere.rikkahub.data.db.AppDatabase
 import me.rerere.rikkahub.data.model.Conversation
 import me.rerere.rikkahub.utils.replaceLoneSurrogates
 import java.time.Instant
+
+private const val TAG = "MessageFtsManager"
 
 data class MessageSearchResult(
     val nodeId: String,
@@ -24,6 +27,7 @@ interface ConversationMessageIndexer {
     suspend fun indexConversation(conversation: Conversation)
     suspend fun deleteConversation(conversationId: String)
     suspend fun deleteAll()
+    suspend fun resetIfOnlyIndexCorrupt(): Boolean = false
     suspend fun search(
         keyword: String,
         sort: MessageSearchSort = MessageSearchSort.RELEVANCE,
@@ -141,6 +145,43 @@ class MessageFtsManager(private val database: AppDatabase) : ConversationMessage
         db.execSQL("DELETE FROM message_fts_rowid")
     }
 
+    /**
+     * Returns true when quick_check confirms the primary database is safe to use.
+     * If the only reported damage is the message_fts inverted index, recreate just the
+     * two derived index tables. Any other database error fails closed without writing.
+     */
+    override suspend fun resetIfOnlyIndexCorrupt(): Boolean = withContext(Dispatchers.IO) {
+        val problems = try {
+            db.query("PRAGMA quick_check").use { cursor ->
+                buildList { while (cursor.moveToNext()) add(cursor.getString(0)) }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "resetIfOnlyIndexCorrupt: quick_check failed; preserving database", e)
+            return@withContext false
+        }
+
+        val onlyMessageIndexCorrupt = isOnlyMessageFtsIndexCorrupt(problems)
+        val databaseHealthy = problems.isNotEmpty() && problems.all { it == "ok" }
+        if (!onlyMessageIndexCorrupt && !databaseHealthy) {
+            Log.e(TAG, "resetIfOnlyIndexCorrupt: primary database corruption detected; no tables changed: $problems")
+            return@withContext false
+        }
+
+        if (onlyMessageIndexCorrupt) {
+            database.withTransaction {
+                db.execSQL("DROP TABLE IF EXISTS message_fts")
+                db.execSQL("DROP TABLE IF EXISTS message_fts_rowid")
+                createMessageFtsTables(db)
+            }
+            Log.w(TAG, "resetIfOnlyIndexCorrupt: message FTS index recreated; primary database preserved")
+        } else {
+            Log.i(TAG, "resetIfOnlyIndexCorrupt: quick_check is clean; retrying index operation")
+        }
+        true
+    }
+
     override suspend fun search(
         keyword: String,
         sort: MessageSearchSort,
@@ -193,6 +234,12 @@ class MessageFtsManager(private val database: AppDatabase) : ConversationMessage
             "SELECT simple_query(?)",
             arrayOf(text)
         ).use { if (it.moveToFirst()) it.getString(0).orEmpty() else "" }
+}
+
+internal fun isOnlyMessageFtsIndexCorrupt(problems: List<String>): Boolean {
+    val hasMessageFtsCorruption = problems.any { it.endsWith("FTS5 table main.message_fts") }
+    return hasMessageFtsCorruption &&
+        problems.all { it == "ok" || it.endsWith("FTS5 table main.message_fts") }
 }
 
 private val QUERY_RUN = Regex("[A-Za-z0-9]+|[^\\sA-Za-z0-9]+")
