@@ -859,6 +859,8 @@
   <string name="setting_page_preferences_network_proxy_invalid">Masukkan URL proxy yang valid dengan host dan port.</string>
   <string name="setting_page_preferences_network_auto_retry">Coba ulang otomatis</string>
   <string name="setting_page_preferences_network_auto_retry_desc">Coba lagi permintaan model hingga 3 kali ketika terjadi kesalahan jaringan.</string>
+  <string name="setting_page_preferences_network_force_http1">Paksa HTTP/1.1</string>
+  <string name="setting_page_preferences_network_force_http1_desc">Gunakan HTTP/1.1, bukan HTTP/2 atau HTTP/3, untuk klien jaringan utama. Perubahan berlaku setelah aplikasi dimulai ulang.</string>
   <string name="setting_page_documentation">Dokumentasi</string>
   <string name="setting_page_documentation_desc">Lihat petunjuk penggunaan aplikasi dan dokumentasi bantuan</string>
   <string name="setting_page_donate">Donasi</string>

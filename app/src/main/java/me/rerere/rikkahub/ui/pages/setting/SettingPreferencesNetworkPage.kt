@@ -51,9 +51,11 @@ import me.rerere.hugeicons.stroke.ViewOff
 import me.rerere.rikkahub.BuildConfig
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.remote.toProxyOrNull
+import me.rerere.rikkahub.di.FORCE_HTTP1_PREFERENCE
 import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.switchItem
+import me.rerere.rikkahub.ui.hooks.rememberSharedPreferenceBoolean
 import me.rerere.rikkahub.ui.context.LocalToaster
 import me.rerere.rikkahub.ui.theme.CustomColors
 import me.rerere.rikkahub.utils.plus
@@ -68,6 +70,7 @@ private const val PROXY_TEST_URL = "https://www.google.com/generate_204"
 fun SettingPreferencesNetworkPage(vm: SettingVM = koinViewModel()) {
     val httpClient = koinInject<OkHttpClient>()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val forceHttp1 = rememberSharedPreferenceBoolean(FORCE_HTTP1_PREFERENCE, false)
     var userAgent by remember(settings.networkSetting.userAgent) {
         mutableStateOf(settings.networkSetting.userAgent)
     }
@@ -294,6 +297,16 @@ fun SettingPreferencesNetworkPage(vm: SettingVM = koinViewModel()) {
                         },
                         headlineContent = {
                             Text(stringResource(R.string.setting_page_preferences_network_auto_retry))
+                        },
+                    )
+                    switchItem(
+                        checked = forceHttp1.value,
+                        onCheckedChange = { forceHttp1.value = it },
+                        supportingContent = {
+                            Text(stringResource(R.string.setting_page_preferences_network_force_http1_desc))
+                        },
+                        headlineContent = {
+                            Text(stringResource(R.string.setting_page_preferences_network_force_http1))
                         },
                     )
                 }

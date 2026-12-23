@@ -27,6 +27,7 @@ import me.rerere.rikkahub.data.ai.tools.ChatToolFactory
 import me.rerere.rikkahub.data.ai.transformers.AssistantTemplateLoader
 import me.rerere.rikkahub.data.ai.transformers.TemplateTransformer
 import me.rerere.rikkahub.data.datastore.SettingsStore
+import me.rerere.rikkahub.ui.hooks.readBooleanPreference
 import me.rerere.rikkahub.data.db.AppDatabase
 import me.rerere.rikkahub.data.db.AppDatabaseFactory
 import me.rerere.rikkahub.data.db.dao.WorkflowDAO
@@ -71,12 +72,15 @@ import me.rerere.rikkahub.service.memoryDreamKeepAlive
 import me.rerere.search.SearchService
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import org.koin.dsl.module
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+
+const val FORCE_HTTP1_PREFERENCE = "network_force_http1"
 
 val dataSourceModule = module {
     single {
@@ -268,6 +272,7 @@ val dataSourceModule = module {
             .build()
         java.net.Authenticator.setDefault(SettingsSocks5Authenticator(settingsStore))
         val initialNetworkSetting = settingsStore.settingsFlow.value.networkSetting
+        val forceHttp1 = get<Context>().readBooleanPreference(FORCE_HTTP1_PREFERENCE, false)
         val appliedProxySetting = AtomicReference(
             Triple(
                 initialNetworkSetting.proxyUrl,
@@ -286,6 +291,9 @@ val dataSourceModule = module {
             .followSslRedirects(false)
             .followRedirects(true)
             .retryOnConnectionFailure(true)
+            .apply {
+                if (forceHttp1) protocols(listOf(Protocol.HTTP_1_1))
+            }
             .addInterceptor { chain ->
                 val networkSetting = settingsStore.settingsFlow.value.networkSetting
                 val currentProxySetting = Triple(

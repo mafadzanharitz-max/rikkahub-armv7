@@ -1292,6 +1292,8 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
   <string name="setting_page_preferences_network_proxy_invalid">请输入包含主机和端口的有效代理 URL。</string>
   <string name="setting_page_preferences_network_auto_retry">自动重试</string>
   <string name="setting_page_preferences_network_auto_retry_desc">发生网络错误时自动重试模型请求，最多重试 3 次。</string>
+  <string name="setting_page_preferences_network_force_http1">强制使用 HTTP/1.1</string>
+  <string name="setting_page_preferences_network_force_http1_desc">主网络客户端将使用 HTTP/1.1，而不使用 HTTP/2 或 HTTP/3。重新启动应用后生效。</string>
   <string name="setting_provider_page_test_non_streaming">非流式</string>
   <string name="setting_provider_page_test_streaming">流式</string>
   <string name="setting_provider_page_test_tool_call">工具调用</string>
