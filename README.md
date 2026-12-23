@@ -1,4 +1,12 @@
-# RikkaHub ARMv7
+# 🤖 RikkaHub ARMv7 🦾
+
+<p align="center">
+  <img src="docs/rikkahub-armv7-icon.svg" alt="RikkaHub ARMv7 custom icon" width="192" />
+</p>
+
+<p align="center">
+  **A dedicated home for 32-bit ARMv7 devices** 💙💜
+</p>
 
 **RikkaHub ARMv7** is an independently maintained Android project focused on adapting and maintaining RikkaHub for **32-bit ARMv7 devices**.
 
@@ -22,7 +30,7 @@ Please visit the original repository for the upstream source, project history, a
 - **Runtime reliability:** Prioritize stable operation on older 32-bit Android devices
 - **Build and release:** Maintain ARMv7-specific build and release workflows
 
-Development decisions prioritize compatibility, stability, and practical operation on supported ARMv7 hardware.
+Development decisions prioritize compatibility, stability, and practical operation on supported ARMv7 hardware. 🛠️
 
 ## Programming Languages
 
@@ -43,7 +51,7 @@ To acknowledge and support the original RikkaHub project, donations can be made 
 - [Ko-fi — reovodev](https://ko-fi.com/reovodev)
 - [爱发电 (Afdian) — reovo](https://afdian.com/a/reovo)
 
-These are donation links for the original developer, not sponsorships or endorsements of third-party API providers.
+These are donation links for the original developer, not sponsorships or endorsements of third-party API providers. 💙
 
 ## Project Independence
 
