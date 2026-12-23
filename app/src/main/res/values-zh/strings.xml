@@ -1891,4 +1891,9 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
   <string name="chat_page_scroll_down">向下滚动</string>
   <string name="chat_message_branch_previous">上一条回复</string>
   <string name="chat_message_branch_next">下一条回复</string>
+  <string name="chat_page_export_image_too_large">此对话过长，无法安全地渲染为单张图片。请减少所选消息数量，或导出为 Markdown。</string>
+  <string name="backup_page_path_desc">S3 备份使用的文件夹或前缀。留空则将备份存储在存储桶根目录。</string>
+  <string name="workspace_detail_create_folder">新建文件夹</string>
+  <string name="workspace_detail_folder_name">文件夹名称</string>
+  <string name="workspace_detail_import_files">导入多个文件</string>
 </resources>

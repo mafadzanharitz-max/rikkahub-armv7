@@ -2038,4 +2038,9 @@
   <string name="setting_display_page_im_mode_desc">Gunakan balasan obrolan instan yang lebih singkat dan alami.</string>
   <string name="setting_display_page_conversation_drafts_title">Draf per percakapan</string>
   <string name="setting_display_page_conversation_drafts_desc">Draf disimpan terpisah untuk setiap percakapan dan dihapus setelah pesan dikirim.</string>
+  <string name="chat_page_export_image_too_large">Percakapan ini terlalu besar untuk dirender dengan aman sebagai satu gambar. Pilih lebih sedikit pesan atau ekspor sebagai Markdown.</string>
+  <string name="backup_page_path_desc">Folder atau prefix untuk cadangan S3. Kosongkan untuk menyimpan cadangan di root bucket.</string>
+  <string name="workspace_detail_create_folder">Buat folder</string>
+  <string name="workspace_detail_folder_name">Nama folder</string>
+  <string name="workspace_detail_import_files">Impor beberapa file</string>
 </resources>

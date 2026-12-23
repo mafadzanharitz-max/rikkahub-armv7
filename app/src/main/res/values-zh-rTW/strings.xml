@@ -1889,4 +1889,9 @@
   <string name="chat_page_scroll_down">向下捲動</string>
   <string name="chat_message_branch_previous">上一個回覆</string>
   <string name="chat_message_branch_next">下一個回覆</string>
+  <string name="chat_page_export_image_too_large">此對話過長，無法安全地轉換為單張圖片。請減少所選訊息數量，或匯出為 Markdown。</string>
+  <string name="backup_page_path_desc">S3 備份使用的資料夾或前綴。留空則將備份儲存在 Bucket 根目錄。</string>
+  <string name="workspace_detail_create_folder">建立資料夾</string>
+  <string name="workspace_detail_folder_name">資料夾名稱</string>
+  <string name="workspace_detail_import_files">匯入多個檔案</string>
 </resources>

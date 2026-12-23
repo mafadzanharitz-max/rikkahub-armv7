@@ -2041,4 +2041,9 @@
   <string name="setting_display_page_im_mode_desc">Use shorter, more natural instant-messaging replies.</string>
   <string name="setting_display_page_conversation_drafts_title">Per-conversation drafts</string>
   <string name="setting_display_page_conversation_drafts_desc">Drafts are saved separately for each conversation and cleared after sending.</string>
+  <string name="chat_page_export_image_too_large">This conversation is too large to render safely as one image. Select fewer messages or export as Markdown.</string>
+  <string name="backup_page_path_desc">Folder or prefix for S3 backups. Leave blank to store backups at the bucket root.</string>
+  <string name="workspace_detail_create_folder">Create folder</string>
+  <string name="workspace_detail_folder_name">Folder name</string>
+  <string name="workspace_detail_import_files">Import multiple files</string>
 </resources>
