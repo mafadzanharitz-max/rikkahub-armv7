@@ -302,8 +302,14 @@ class WorkspaceDetailVM(
                 }
                 _state.update {
                     it.copy(
-                        knowledgeStatus = "Imported $imported/${uris.size} files",
-                        error = failures.take(8).takeIf { it.isNotEmpty() }?.joinToString("\n"),
+                        knowledgeStatus = buildString {
+                            append("Imported $imported/${uris.size} files")
+                            failures.take(8).takeIf { it.isNotEmpty() }?.let { details ->
+                                append("\n")
+                                append(details.joinToString("\n"))
+                            }
+                        },
+                        error = null,
                     )
                 }
             } finally {
