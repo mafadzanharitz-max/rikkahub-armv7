@@ -7,6 +7,7 @@ class AIIconMatcherTest {
     @Test
     fun `target provider names resolve to their upstream icon assets`() {
         val expected = mapOf(
+            "APIMart" to "apimart.svg",
             "OpenAI" to "openai.svg",
             "Gemini" to "gemini-color.svg",
             "硅基流动" to "siliconflow.svg",
