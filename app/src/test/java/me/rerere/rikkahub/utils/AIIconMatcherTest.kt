@@ -26,6 +26,7 @@ class AIIconMatcherTest {
             "钠API" to "naapi-color.svg",
             "Sean AI" to "seanai-color.svg",
             "砂糖酒馆" to "shatang.png",
+            "MaruCode" to "marucode.svg",
             "MiniMax" to "minimax-color.svg",
             "MIMO" to "xiaomimimo.svg",
         )
