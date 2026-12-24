@@ -45,6 +45,8 @@ import me.rerere.hugeicons.stroke.Edit03
 import me.rerere.hugeicons.stroke.LookTop
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.Screen
+import me.rerere.rikkahub.data.datastore.DEFAULT_ASSISTANT_ID
+import me.rerere.rikkahub.data.datastore.SECONDARY_DEFAULT_ASSISTANT_ID
 import me.rerere.rikkahub.data.datastore.Settings
 import me.rerere.rikkahub.data.model.Assistant
 import me.rerere.rikkahub.ui.components.ui.UIAvatar
@@ -60,7 +62,7 @@ fun AssistantPicker(
     onClickSetting: () -> Unit,
 ) {
     val state = rememberAssistantState(settings, onSelectAssistant)
-    val defaultAssistantName = stringResource(R.string.assistant_page_default_assistant)
+    val currentAssistantName = assistantDisplayName(state.currentAssistant)
     var showPicker by remember { mutableStateOf(false) }
 
     NavigationDrawerItem(
@@ -72,7 +74,7 @@ fun AssistantPicker(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = state.currentAssistant.name.ifEmpty { defaultAssistantName },
+                    text = currentAssistantName,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -80,7 +82,7 @@ fun AssistantPicker(
                 Spacer(Modifier.weight(1f))
 
                 UIAvatar(
-                    name = state.currentAssistant.name.ifEmpty { defaultAssistantName },
+                    name = currentAssistantName,
                     value = state.currentAssistant.avatar,
                     onClick = onClickSetting
                 )
@@ -117,8 +119,6 @@ private fun AssistantPickerSheet(
 ) {
     val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
     val scope = rememberCoroutineScope()
-    val defaultAssistantName = stringResource(R.string.assistant_page_default_assistant)
-
     // 标签过滤状态
     var selectedTagIds by remember { mutableStateOf(emptySet<Uuid>()) }
 
@@ -181,6 +181,7 @@ private fun AssistantPickerSheet(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(filteredAssistants, key = { it.id }) { assistant ->
+                    val displayName = assistantDisplayName(assistant)
                     val checked = assistant.id == currentAssistant.id
                     Card(
                         onClick = { onAssistantSelected(assistant) },
@@ -193,7 +194,7 @@ private fun AssistantPickerSheet(
                     ) {
                         AssistantItem(
                             assistant = assistant,
-                            defaultAssistantName = defaultAssistantName,
+                            displayName = displayName,
                             onEdit = {
                                 scope.launch {
                                     sheetState.hide()
@@ -212,20 +213,20 @@ private fun AssistantPickerSheet(
 @Composable
 private fun AssistantItem(
     assistant: Assistant,
-    defaultAssistantName: String,
+    displayName: String,
     onEdit: () -> Unit
 ) {
     ListItem(
         headlineContent = {
             Text(
-                text = assistant.name.ifEmpty { defaultAssistantName },
+                text = displayName,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         },
         leadingContent = {
             UIAvatar(
-                name = assistant.name.ifEmpty { defaultAssistantName },
+                name = displayName,
                 value = assistant.avatar,
                 modifier = Modifier.size(32.dp)
             )
@@ -244,4 +245,14 @@ private fun AssistantItem(
         },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
+}
+
+ 
+@Composable
+private fun assistantDisplayName(assistant: Assistant): String {
+    return when (assistant.id) {
+        DEFAULT_ASSISTANT_ID -> stringResource(R.string.assistant_page_default_assistant)
+        SECONDARY_DEFAULT_ASSISTANT_ID -> stringResource(R.string.assistant_page_secondary_default_assistant)
+        else -> assistant.name.ifBlank { stringResource(R.string.assistant_page_default_assistant) }
+    }
 }
