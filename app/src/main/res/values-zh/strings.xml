@@ -1896,4 +1896,24 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
   <string name="workspace_detail_create_folder">新建文件夹</string>
   <string name="workspace_detail_folder_name">文件夹名称</string>
   <string name="workspace_detail_import_files">导入多个文件</string>
+  <string name="apimart_description">APIMart 是面向文本、图像、视频和音频模型的统一 AI API 平台，通过一个兼容 OpenAI 的接口即可接入。
+[通过此链接注册](https://go.apimart.ai/gh-rikkahub)</string>
+  <string name="apimart_short_description">统一接入文本、图像、视频和音频模型的 AI API</string>
+  <string name="marucode_description">MaruCode 提供自营 API 号池，主要支持 Codex、Claude Code、GPT Image 等主流模型。支持 WebSocket，价格透明（Codex 0.25 倍、Claude Code 1.5 倍），汇率 1:1。
+[注册领取 2 美元](https://api.muteki.site/register?aff=Rikkahub&amp;promo=Rikkahub)
+[生图工作台](https://images-2.muteki.site)</string>
+  <string name="xiaolihai_description">主打 DeepSeek 系列模型，包括满血版 V3.2 和 V4 系列，专为角色扮演与长篇剧情打造。
+[官方网站](https://wen.ygxnhzy.cn)</string>
+  <string name="xiaolihai_short_description">主打 DeepSeek 系列，为角色扮演与长篇剧情打造</string>
+  <string name="naapi_description">钠 API 是兼容 OpenAI 的 LLM 网关，以优惠价格提供 OpenAI、Anthropic、Google 等 300 多种模型访问。
+[注册](https://naapi.cc/register?aff=rikkahub)
+[充值](https://naapi.cc/console/topup)</string>
+  <string name="naapi_short_description">兼容 OpenAI 的网关，优惠接入 300 多种模型</string>
+  <string name="sean_ai_description">免注册即可开始聊天！支持 Gemini、DeepSeek、Claude 和入梦等主力模型。包月套餐可不限次数畅聊，注册签到还可领取免费额度。
+[开通包月无限卡](https://go.toter.me/buy?from=rikkahub)
+[官网及免费领取额度](https://go.toter.me/rikkahub?from=rikkahub)</string>
+  <string name="sean_ai_short_description">免注册开箱即聊 · 包月畅聊 Gemini / DeepSeek / Claude / 入梦</string>
+  <string name="shatang_description">专注角色聊天，按次收费，价格透明。提供 Gemini、Claude、DeepSeek 等主流文本模型，以及 NAI 生图和视频模型。注重隐私，不倒卖数据、不掺水模型，充值额度 1:1。
+[注册](https://ai.ota1245.top/sign-up?aff=ESIF)</string>
+  <string name="shatang_short_description">主营角色聊天，按次收费 · Gemini / Claude / DeepSeek / NAI 生图</string>
 </resources>

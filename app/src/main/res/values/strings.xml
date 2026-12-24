@@ -2046,4 +2046,24 @@
   <string name="workspace_detail_create_folder">Create folder</string>
   <string name="workspace_detail_folder_name">Folder name</string>
   <string name="workspace_detail_import_files">Import multiple files</string>
+  <string name="apimart_description">APIMart is a unified AI API platform for text, image, video, and audio models through one OpenAI-compatible endpoint.
+[Register with this link](https://go.apimart.ai/gh-rikkahub)</string>
+  <string name="apimart_short_description">Unified AI API for text, image, video, and audio models</string>
+  <string name="marucode_description">MaruCode provides a self-operated API pool for Codex, Claude Code, GPT Image, and other popular models. It supports WebSocket, transparent pricing (Codex 0.25x, Claude Code 1.5x), and a 1:1 exchange rate.
+[Register to receive $2](https://api.muteki.site/register?aff=Rikkahub&amp;promo=Rikkahub)
+[Image generation workspace](https://images-2.muteki.site)</string>
+  <string name="xiaolihai_description">Specializes in DeepSeek models, including full-strength V3.2 and V4 variants, designed for role-playing and long-form stories.
+[Official website](https://wen.ygxnhzy.cn)</string>
+  <string name="xiaolihai_short_description">DeepSeek models for role-playing and long-form stories</string>
+  <string name="naapi_description">NaAPI is an OpenAI-compatible LLM gateway offering affordable access to 300+ models from OpenAI, Anthropic, Google, and more.
+[Register](https://naapi.cc/register?aff=rikkahub)
+[Top up](https://naapi.cc/console/topup)</string>
+  <string name="naapi_short_description">OpenAI-compatible gateway with affordable access to 300+ models</string>
+  <string name="sean_ai_description">Start chatting without registration. Supports Gemini, DeepSeek, Claude, and models such as Ru Meng. The monthly plan offers unlimited chats, and registration check-ins grant free credits.
+[Get the monthly unlimited plan](https://go.toter.me/buy?from=rikkahub)
+[Official website and free credits](https://go.toter.me/rikkahub?from=rikkahub)</string>
+  <string name="sean_ai_short_description">Start chatting instantly · Monthly unlimited Gemini, DeepSeek, Claude, and Ru Meng</string>
+  <string name="shatang_description">Focused on character chat with transparent pay-per-use pricing. Offers leading text models including Gemini, Claude, and DeepSeek, plus NAI image and video models. Privacy-focused: no data resale or model degradation, with 1:1 top-up credit.
+[Register](https://ai.ota1245.top/sign-up?aff=ESIF)</string>
+  <string name="shatang_short_description">Character chat, pay-per-use · Gemini / Claude / DeepSeek / NAI image generation</string>
 </resources>

@@ -2043,4 +2043,24 @@
   <string name="workspace_detail_create_folder">Buat folder</string>
   <string name="workspace_detail_folder_name">Nama folder</string>
   <string name="workspace_detail_import_files">Impor beberapa file</string>
+  <string name="apimart_description">APIMart adalah platform API AI terpadu untuk model teks, gambar, video, dan audio melalui satu endpoint yang kompatibel dengan OpenAI.
+[Daftar melalui tautan ini](https://go.apimart.ai/gh-rikkahub)</string>
+  <string name="apimart_short_description">API AI terpadu untuk model teks, gambar, video, dan audio</string>
+  <string name="marucode_description">MaruCode menyediakan kumpulan API yang dikelola sendiri untuk Codex, Claude Code, GPT Image, dan model populer lainnya. Mendukung WebSocket, harga transparan (Codex 0,25x, Claude Code 1,5x), dan kurs 1:1.
+[Daftar untuk menerima kredit $2](https://api.muteki.site/register?aff=Rikkahub&amp;promo=Rikkahub)
+[Studio pembuatan gambar](https://images-2.muteki.site)</string>
+  <string name="xiaolihai_description">Berfokus pada model DeepSeek, termasuk V3.2 versi penuh dan seri V4, yang dirancang untuk role-play dan cerita panjang.
+[Situs resmi](https://wen.ygxnhzy.cn)</string>
+  <string name="xiaolihai_short_description">Model DeepSeek untuk role-play dan cerita panjang</string>
+  <string name="naapi_description">NaAPI adalah gateway LLM yang kompatibel dengan OpenAI, menyediakan akses terjangkau ke lebih dari 300 model dari OpenAI, Anthropic, Google, dan lainnya.
+[Daftar](https://naapi.cc/register?aff=rikkahub)
+[Isi saldo](https://naapi.cc/console/topup)</string>
+  <string name="naapi_short_description">Gateway kompatibel OpenAI dengan akses terjangkau ke 300+ model</string>
+  <string name="sean_ai_description">Mulai mengobrol tanpa registrasi. Mendukung Gemini, DeepSeek, Claude, dan model utama seperti Ru Meng. Paket bulanan menawarkan obrolan tanpa batas, sementara check-in setelah registrasi memberikan kredit gratis.
+[Ambil paket bulanan tanpa batas](https://go.toter.me/buy?from=rikkahub)
+[Situs resmi dan klaim kredit gratis](https://go.toter.me/rikkahub?from=rikkahub)</string>
+  <string name="sean_ai_short_description">Langsung mulai chat · Paket bulanan Gemini, DeepSeek, Claude, dan Ru Meng tanpa batas</string>
+  <string name="shatang_description">Berfokus pada chat karakter dengan harga per penggunaan yang transparan. Menyediakan model teks populer seperti Gemini, Claude, dan DeepSeek, serta model gambar dan video NAI. Mengutamakan privasi: tanpa jual-beli data atau manipulasi model, dengan kredit isi ulang 1:1.
+[Daftar](https://ai.ota1245.top/sign-up?aff=ESIF)</string>
+  <string name="shatang_short_description">Chat karakter, bayar per penggunaan · Gemini / Claude / DeepSeek / gambar NAI</string>
 </resources>
