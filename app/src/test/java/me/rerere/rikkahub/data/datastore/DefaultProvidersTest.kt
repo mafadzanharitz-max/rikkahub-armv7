@@ -14,7 +14,7 @@ class DefaultProvidersTest {
             "OpenRouter", "Vercel AI Gateway", "Alibaba Cloud Bailian", "Volcano Engine (Ark)",
             "Zhipu AI (GLM)", "StepFun", "302.AI", "Tencent Hunyuan", "xAI",
             "MaruCode", "STA1N API🍪", "XiaoLiHai RP AI", "NaAPI", "Sean AI",
-            "Shatang Tavern", "MiniMax", "MIMO", "Groq", "Cerebras", "NVIDIA NIM", "Mistral AI", "SambaNova", "Together AI", "Cohere", "Hugging Face", "Fireworks AI", "Hyperbolic", "Chutes AI", "Kluster AI", "Scaleway AI", "Novita AI", "DeepInfra",
+            "Shatang Tavern", "MiniMax", "MIMO", "Groq", "Cerebras", "NVIDIA NIM", "Mistral AI", "SambaNova", "Together AI", "Cohere", "Hugging Face", "Fireworks AI", "Hyperbolic", "Chutes AI", "Scaleway AI", "Novita AI", "DeepInfra",
         )
         val actual = DEFAULT_PROVIDERS.filter { it.name in expected }
         assertEquals(expected, actual.map { it.name }.toSet())
@@ -30,7 +30,6 @@ class DefaultProvidersTest {
         assertEquals("Fireworks AI", "https://api.fireworks.ai/inference/v1", (actual.first { it.name == "Fireworks AI" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("Hyperbolic", "https://api.hyperbolic.ai/inference/v1", (actual.first { it.name == "Hyperbolic" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("Chutes AI", "https://llm.chutes.ai/v1", (actual.first { it.name == "Chutes AI" } as ProviderSetting.OpenAI).baseUrl)
-        assertEquals("Kluster AI", "https://api.kluster.ai/v1", (actual.first { it.name == "Kluster AI" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("Scaleway AI", "https://api.scaleway.ai/v1", (actual.first { it.name == "Scaleway AI" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("Novita AI", "https://api.novita.ai/openai/v1", (actual.first { it.name == "Novita AI" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("DeepInfra", "https://api.deepinfra.com/v1/openai", (actual.first { it.name == "DeepInfra" } as ProviderSetting.OpenAI).baseUrl)
