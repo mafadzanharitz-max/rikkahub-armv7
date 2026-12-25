@@ -369,7 +369,7 @@ object RikkaHubIntelligenceSearchService : SearchService<SearchServiceOptions.Ri
             ".advert,.advertisement,.ads,.ad,.cookie,.cookie-banner,.newsletter,.social-share," +
             ".sidebar,.comments,[data-ad],[hidden],[aria-hidden=true],[style*=none],[style*=hidden]"
         doc.select(noise).remove()
-        val root = doc.selectFirst("main,article,[role=main]") ?: doc.body()
+        val root = doc.selectFirst("main,article,[role=main]") ?: doc.body() ?: return ""
         return sanitizePromptInjection(renderMarkdownNode(root)).take(MAX_TEXT)
     }
 
