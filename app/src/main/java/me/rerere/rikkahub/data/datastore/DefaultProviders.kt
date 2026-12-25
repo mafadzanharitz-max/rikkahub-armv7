@@ -508,6 +508,26 @@ val DEFAULT_PROVIDERS = listOf(
         builtIn = true,
     ),
     ProviderSetting.OpenAI(
+        id = Uuid.parse("a0000016-0000-4000-8000-000000000016"),
+        name = "AI21 Studio",
+        baseUrl = "https://api.ai21.com/studio/v1",
+        apiKey = "",
+        enabled = true,
+        builtIn = true,
+        models = listOf(
+            Model(
+                id = Uuid.parse("a0000021-0000-4000-8000-000000000021"),
+                modelId = "jamba-large",
+                displayName = "Jamba Large",
+            ),
+            Model(
+                id = Uuid.parse("a0000022-0000-4000-8000-000000000022"),
+                modelId = "jamba-mini",
+                displayName = "Jamba Mini",
+            ),
+        ),
+    ),
+    ProviderSetting.OpenAI(
         id = Uuid.parse("a0000015-0000-4000-8000-000000000015"),
         name = "DeepInfra",
         baseUrl = "https://api.deepinfra.com/v1/openai",

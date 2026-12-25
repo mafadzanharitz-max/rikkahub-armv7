@@ -9,6 +9,7 @@ class AIIconMatcherTest {
         val expected = mapOf(
             "APIMart" to "apimart.svg",
             "OpenAI" to "openai.svg",
+            "AI21 Studio" to "ai21.svg",
             "Claude" to "claude-color.svg",
             "Anthropic" to "anthropic.svg",
             "Gemini" to "gemini-color.svg",

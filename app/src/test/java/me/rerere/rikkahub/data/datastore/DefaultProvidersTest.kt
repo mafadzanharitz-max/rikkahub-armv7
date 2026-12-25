@@ -10,7 +10,7 @@ class DefaultProvidersTest {
     @Test
     fun `all requested providers are registered with non-empty API endpoints`() {
         val expected = setOf(
-            "OpenAI", "Gemini", "APIMart", "SiliconFlow", "DeepSeek", "Moonshot AI (Kimi)",
+            "OpenAI", "Gemini", "AI21 Studio", "APIMart", "SiliconFlow", "DeepSeek", "Moonshot AI (Kimi)",
             "OpenRouter", "Vercel AI Gateway", "Alibaba Cloud Bailian", "Volcano Engine (Ark)",
             "Zhipu AI (GLM)", "StepFun", "302.AI", "Tencent Hunyuan", "xAI",
             "MaruCode", "STA1N API🍪", "XiaoLiHai RP AI", "NaAPI", "Sean AI",
@@ -19,6 +19,11 @@ class DefaultProvidersTest {
         val actual = DEFAULT_PROVIDERS.filter { it.name in expected }
         assertEquals(expected, actual.map { it.name }.toSet())
         assertEquals(expected.size, actual.size)
+        assertEquals("AI21 Studio", "https://api.ai21.com/studio/v1", (actual.first { it.name == "AI21 Studio" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals(
+            listOf("jamba-large", "jamba-mini"),
+            (actual.first { it.name == "AI21 Studio" } as ProviderSetting.OpenAI).models.map { it.modelId },
+        )
         assertEquals("Groq", "https://api.groq.com/openai/v1", (actual.first { it.name == "Groq" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("Cerebras", "https://api.cerebras.ai/v1", (actual.first { it.name == "Cerebras" } as ProviderSetting.OpenAI).baseUrl)
         assertEquals("NVIDIA NIM", "https://integrate.api.nvidia.com/v1", (actual.first { it.name == "NVIDIA NIM" } as ProviderSetting.OpenAI).baseUrl)
