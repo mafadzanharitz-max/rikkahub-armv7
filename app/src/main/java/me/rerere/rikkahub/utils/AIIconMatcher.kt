@@ -59,7 +59,6 @@ fun computeAIIconByName(name: String): String? {
         PATTERN_DEEPINFRA.containsMatchIn(lowerName) -> "deepinfra-color.svg"
         PATTERN_NOVITA.containsMatchIn(lowerName) -> "novita-color.svg"
         PATTERN_SCALEWAY.containsMatchIn(lowerName) -> "scaleway.svg"
-        PATTERN_KLUSTER.containsMatchIn(lowerName) -> "kluster-color.svg"
         PATTERN_CHUTES.containsMatchIn(lowerName) -> "chutes.svg"
         PATTERN_HYPERBOLIC.containsMatchIn(lowerName) -> "hyperbolic-color.svg"
         PATTERN_FIREWORKS.containsMatchIn(lowerName) -> "fireworks-color.svg"
@@ -109,7 +108,7 @@ private val PATTERN_HUNYUAN = Regex("hunyuan|tencent|\\bhy(\\b|\\d)")
 private val PATTERN_GEMMA = Regex("gemma")
 private val PATTERN_PERPLEXITY = Regex("perplexity")
 private val PATTERN_BYTEDANCE = Regex("bytedance")
-private val PATTERN_ALIYUN = Regex("aliyun")
+private val PATTERN_ALIYUN = Regex("aliyun|alibaba")
 private val PATTERN_SILLICON_CLOUD = Regex("silicon")
 private val PATTERN_AIHUBMIX = Regex("aihubmix")
 private val PATTERN_NAAPI = Regex("naapi")
@@ -141,7 +140,6 @@ private val PATTERN_GROQ = Regex("groq")
 private val PATTERN_DEEPINFRA = Regex("deepinfra")
 private val PATTERN_NOVITA = Regex("novita")
 private val PATTERN_SCALEWAY = Regex("scaleway")
-private val PATTERN_KLUSTER = Regex("kluster")
 private val PATTERN_CHUTES = Regex("chutes")
 private val PATTERN_HYPERBOLIC = Regex("hyperbolic")
 private val PATTERN_FIREWORKS = Regex("fireworks")

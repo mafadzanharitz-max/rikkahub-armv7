@@ -9,6 +9,8 @@ class AIIconMatcherTest {
         val expected = mapOf(
             "APIMart" to "apimart.svg",
             "OpenAI" to "openai.svg",
+            "Claude" to "claude-color.svg",
+            "Anthropic" to "anthropic.svg",
             "Gemini" to "gemini-color.svg",
             "SiliconFlow" to "siliconflow.svg",
             "DeepSeek" to "deepseek-color.svg",
@@ -33,7 +35,6 @@ class AIIconMatcherTest {
             "DeepInfra" to "deepinfra-color.svg",
             "Novita AI" to "novita-color.svg",
             "Scaleway AI" to "scaleway.svg",
-            "Kluster AI" to "kluster-color.svg",
             "Chutes AI" to "chutes.svg",
             "Hyperbolic" to "hyperbolic-color.svg",
             "Fireworks AI" to "fireworks-color.svg",

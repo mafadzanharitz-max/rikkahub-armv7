@@ -70,6 +70,14 @@ val DEFAULT_PROVIDERS = listOf(
         apiKey = "",
         builtIn = true
     ),
+    ProviderSetting.Claude(
+        id = Uuid.parse("a0000020-0000-4000-8000-000000000020"),
+        name = "Claude (Anthropic API)",
+        baseUrl = "https://api.anthropic.com/v1",
+        apiKey = "",
+        enabled = true,
+        builtIn = true,
+    ),
     ProviderSetting.Google(
         id = Uuid.parse("6ab18148-c138-4394-a46f-1cd8c8ceaa6d"),
         name = "Gemini",
@@ -479,14 +487,6 @@ val DEFAULT_PROVIDERS = listOf(
         id = Uuid.parse("a0000011-0000-4000-8000-000000000011"),
         name = "Chutes AI",
         baseUrl = "https://llm.chutes.ai/v1",
-        apiKey = "",
-        enabled = true,
-        builtIn = true,
-    ),
-    ProviderSetting.OpenAI(
-        id = Uuid.parse("a0000012-0000-4000-8000-000000000012"),
-        name = "Kluster AI",
-        baseUrl = "https://api.kluster.ai/v1",
         apiKey = "",
         enabled = true,
         builtIn = true,
