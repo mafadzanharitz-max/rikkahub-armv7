@@ -14,11 +14,26 @@ class DefaultProvidersTest {
             "OpenRouter", "Vercel AI Gateway", "阿里云百炼", "火山引擎",
             "智谱AI开放平台", "阶跃星辰", "302.AI", "腾讯Hunyuan", "xAI",
             "MaruCode", "STA1N API🍪", "小力孩文游AI", "钠API", "Sean AI",
-            "砂糖酒馆", "MiniMax", "MIMO",
+            "砂糖酒馆", "MiniMax", "MIMO", "Groq", "Cerebras", "NVIDIA NIM", "Mistral AI", "SambaNova", "Together AI", "Cohere", "Hugging Face", "Fireworks AI", "Hyperbolic", "Chutes AI", "Kluster AI", "Scaleway AI", "Novita AI", "DeepInfra",
         )
         val actual = DEFAULT_PROVIDERS.filter { it.name in expected }
         assertEquals(expected, actual.map { it.name }.toSet())
         assertEquals(expected.size, actual.size)
+        assertEquals("Groq", "https://api.groq.com/openai/v1", (actual.first { it.name == "Groq" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Cerebras", "https://api.cerebras.ai/v1", (actual.first { it.name == "Cerebras" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("NVIDIA NIM", "https://integrate.api.nvidia.com/v1", (actual.first { it.name == "NVIDIA NIM" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Mistral AI", "https://api.mistral.ai/openai/v1", (actual.first { it.name == "Mistral AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("SambaNova", "https://api.sambanova.ai/v1", (actual.first { it.name == "SambaNova" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Together AI", "https://api.together.ai/v1", (actual.first { it.name == "Together AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Cohere", "https://api.cohere.ai/compatibility/v1", (actual.first { it.name == "Cohere" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Hugging Face", "https://router.huggingface.co/v1", (actual.first { it.name == "Hugging Face" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Fireworks AI", "https://api.fireworks.ai/inference/v1", (actual.first { it.name == "Fireworks AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Hyperbolic", "https://api.hyperbolic.ai/inference/v1", (actual.first { it.name == "Hyperbolic" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Chutes AI", "https://llm.chutes.ai/v1", (actual.first { it.name == "Chutes AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Kluster AI", "https://api.kluster.ai/v1", (actual.first { it.name == "Kluster AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Scaleway AI", "https://api.scaleway.ai/v1", (actual.first { it.name == "Scaleway AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("Novita AI", "https://api.novita.ai/openai/v1", (actual.first { it.name == "Novita AI" } as ProviderSetting.OpenAI).baseUrl)
+        assertEquals("DeepInfra", "https://api.deepinfra.com/v1/openai", (actual.first { it.name == "DeepInfra" } as ProviderSetting.OpenAI).baseUrl)
         actual.forEach { provider ->
             assertTrue("${provider.name} must use an API-key provider", provider is ProviderSetting.ApiKey)
             val endpoint = (provider as ProviderSetting.ApiKey).baseUrl

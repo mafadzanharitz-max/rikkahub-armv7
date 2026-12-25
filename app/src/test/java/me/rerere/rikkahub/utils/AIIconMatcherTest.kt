@@ -30,6 +30,21 @@ class AIIconMatcherTest {
             "MaruCode" to "marucode.svg",
             "MiniMax" to "minimax-color.svg",
             "MIMO" to "xiaomimimo.svg",
+            "DeepInfra" to "deepinfra-color.svg",
+            "Novita AI" to "novita-color.svg",
+            "Scaleway AI" to "scaleway.svg",
+            "Kluster AI" to "kluster-color.svg",
+            "Chutes AI" to "chutes.svg",
+            "Hyperbolic" to "hyperbolic-color.svg",
+            "Fireworks AI" to "fireworks-color.svg",
+            "Hugging Face" to "huggingface-color.svg",
+            "Cohere" to "cohere-color.svg",
+            "Together AI" to "together-color.svg",
+            "SambaNova" to "sambanova.svg",
+            "Mistral AI" to "mistral-color.svg",
+            "NVIDIA NIM" to "nvidia-color.svg",
+            "Cerebras" to "cerebras-color.svg",
+            "Groq" to "groq.svg",
         )
         expected.forEach { (provider, icon) ->
             assertEquals(provider, icon, computeAIIconByName(provider))

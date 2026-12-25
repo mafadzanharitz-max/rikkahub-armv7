@@ -55,6 +55,15 @@ fun computeAIIconByName(name: String): String? {
         PATTERN_PPIO.containsMatchIn(lowerName) -> "ppio-color.svg"
         PATTERN_VERCEL.containsMatchIn(lowerName) -> "vercel.svg"
         PATTERN_GROQ.containsMatchIn(lowerName) -> "groq.svg"
+        PATTERN_DEEPINFRA.containsMatchIn(lowerName) -> "deepinfra-color.svg"
+        PATTERN_NOVITA.containsMatchIn(lowerName) -> "novita-color.svg"
+        PATTERN_SCALEWAY.containsMatchIn(lowerName) -> "scaleway.svg"
+        PATTERN_KLUSTER.containsMatchIn(lowerName) -> "kluster-color.svg"
+        PATTERN_CHUTES.containsMatchIn(lowerName) -> "chutes.svg"
+        PATTERN_HYPERBOLIC.containsMatchIn(lowerName) -> "hyperbolic-color.svg"
+        PATTERN_FIREWORKS.containsMatchIn(lowerName) -> "fireworks-color.svg"
+        PATTERN_HUGGINGFACE.containsMatchIn(lowerName) -> "huggingface-color.svg"
+        PATTERN_TOGETHER.containsMatchIn(lowerName) -> "together-color.svg"
         PATTERN_TOKENPONY.containsMatchIn(lowerName) -> "tokenpony.svg"
         PATTERN_THINKING_MACHINES.containsMatchIn(lowerName) -> "thinkingmachines.svg"
         PATTERN_LING.containsMatchIn(lowerName) -> "ling.png"
@@ -127,6 +136,15 @@ private val PATTERN_SENSENOVA = Regex("sensenova|sensetime|sensechat|商汤|日�
 private val PATTERN_PPIO = Regex("ppio|派欧")
 private val PATTERN_VERCEL = Regex("vercel")
 private val PATTERN_GROQ = Regex("groq")
+private val PATTERN_DEEPINFRA = Regex("deepinfra")
+private val PATTERN_NOVITA = Regex("novita")
+private val PATTERN_SCALEWAY = Regex("scaleway")
+private val PATTERN_KLUSTER = Regex("kluster")
+private val PATTERN_CHUTES = Regex("chutes")
+private val PATTERN_HYPERBOLIC = Regex("hyperbolic")
+private val PATTERN_FIREWORKS = Regex("fireworks")
+private val PATTERN_HUGGINGFACE = Regex("hugging.?face")
+private val PATTERN_TOGETHER = Regex("together")
 private val PATTERN_TOKENPONY = Regex("tokenpony|小马算力")
 private val PATTERN_THINKING_MACHINES = Regex("thinking.?machines|inkling")
 private val PATTERN_LING = Regex("\\b(ling|ring)(?![a-z])|百灵")
