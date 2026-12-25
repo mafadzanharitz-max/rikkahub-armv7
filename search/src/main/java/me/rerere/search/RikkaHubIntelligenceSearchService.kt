@@ -419,7 +419,8 @@ object RikkaHubIntelligenceSearchService : SearchService<SearchServiceOptions.Ri
         fun cells(row: Element) = row.children()
             .filter { it.normalName() == "th" || it.normalName() == "td" }
             .map { it.text().replace("|", "\\|").trim() }
-        val header = cells(rows.first())
+        val firstRow = rows.firstOrNull() ?: return ""
+        val header = cells(firstRow)
         if (header.isEmpty()) return ""
         val divider = header.joinToString("|", prefix = "|", postfix = "|") { "---" }
         val headerLine = header.joinToString("|", prefix = "|", postfix = "|")
