@@ -51,6 +51,7 @@ fun computeAIIconByName(name: String): String? {
         PATTERN_TAVERN.containsMatchIn(lowerName) -> "tavern.png"
         PATTERN_CEREBRAS.containsMatchIn(lowerName) -> "cerebras-color.svg"
         PATTERN_NVIDIA.containsMatchIn(lowerName) -> "nvidia-color.svg"
+        PATTERN_SAMBANOVA.containsMatchIn(lowerName) -> "sambanova.svg"
         PATTERN_SENSENOVA.containsMatchIn(lowerName) -> "sensenova-color.svg"
         PATTERN_PPIO.containsMatchIn(lowerName) -> "ppio-color.svg"
         PATTERN_VERCEL.containsMatchIn(lowerName) -> "vercel.svg"
@@ -132,6 +133,7 @@ private val PATTERN_COHERE = Regex("cohere|command-.+")
 private val PATTERN_TAVERN = Regex("tavern")
 private val PATTERN_CEREBRAS = Regex("cerebras")
 private val PATTERN_NVIDIA = Regex("nvidia|nemotron")
+private val PATTERN_SAMBANOVA = Regex("sambanova")
 private val PATTERN_SENSENOVA = Regex("sensenova|sensetime|sensechat")
 private val PATTERN_PPIO = Regex("ppio")
 private val PATTERN_VERCEL = Regex("vercel")
