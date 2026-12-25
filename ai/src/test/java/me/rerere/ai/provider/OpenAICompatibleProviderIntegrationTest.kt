@@ -13,8 +13,13 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.concurrent.atomic.AtomicReference
 
+@RunWith(RobolectricTestRunner::class)
+@Config(manifest = Config.NONE)
 class OpenAICompatibleProviderIntegrationTest {
     @Test
     fun `new OpenAI compatible presets send chat requests and decode SSE deltas`(): Unit = runBlocking {
