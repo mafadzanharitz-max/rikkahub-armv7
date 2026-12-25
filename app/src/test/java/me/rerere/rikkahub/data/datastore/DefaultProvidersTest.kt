@@ -10,11 +10,11 @@ class DefaultProvidersTest {
     @Test
     fun `all requested providers are registered with non-empty API endpoints`() {
         val expected = setOf(
-            "OpenAI", "Gemini", "APIMart", "硅基流动", "DeepSeek", "月之暗面",
-            "OpenRouter", "Vercel AI Gateway", "阿里云百炼", "火山引擎",
-            "智谱AI开放平台", "阶跃星辰", "302.AI", "腾讯Hunyuan", "xAI",
-            "MaruCode", "STA1N API🍪", "小力孩文游AI", "钠API", "Sean AI",
-            "砂糖酒馆", "MiniMax", "MIMO", "Groq", "Cerebras", "NVIDIA NIM", "Mistral AI", "SambaNova", "Together AI", "Cohere", "Hugging Face", "Fireworks AI", "Hyperbolic", "Chutes AI", "Kluster AI", "Scaleway AI", "Novita AI", "DeepInfra",
+            "OpenAI", "Gemini", "APIMart", "SiliconFlow", "DeepSeek", "Moonshot AI (Kimi)",
+            "OpenRouter", "Vercel AI Gateway", "Alibaba Cloud Bailian", "Volcano Engine (Ark)",
+            "Zhipu AI (GLM)", "StepFun", "302.AI", "Tencent Hunyuan", "xAI",
+            "MaruCode", "STA1N API🍪", "XiaoLiHai RP AI", "NaAPI", "Sean AI",
+            "Shatang Tavern", "MiniMax", "MIMO", "Groq", "Cerebras", "NVIDIA NIM", "Mistral AI", "SambaNova", "Together AI", "Cohere", "Hugging Face", "Fireworks AI", "Hyperbolic", "Chutes AI", "Kluster AI", "Scaleway AI", "Novita AI", "DeepInfra",
         )
         val actual = DEFAULT_PROVIDERS.filter { it.name in expected }
         assertEquals(expected, actual.map { it.name }.toSet())
@@ -45,7 +45,7 @@ class DefaultProvidersTest {
     fun `Sean AI ships the four upstream preset models`() {
         assertEquals(4, SEAN_AI_MODELS.size)
         assertEquals(
-            listOf("gemini-3.1-pro", "deepseek-v4.1-flash", "deepseek-v4-pro", "入梦 Flash"),
+            listOf("gemini-3.1-pro", "deepseek-v4.1-flash", "deepseek-v4-pro", "\u5165\u68a6 Flash"),
             SEAN_AI_MODELS.map { it.modelId },
         )
         assertNotNull(DEFAULT_PROVIDERS.firstOrNull { it.name == "Sean AI" })

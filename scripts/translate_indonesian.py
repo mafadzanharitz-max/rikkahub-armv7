@@ -8,7 +8,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("app", "search", "ui", "oauth")
 LOCALES = ("values-in", "values-id")
-EXPECTED_TOTAL_KEYS = 2105
+EXPECTED_TOTAL_KEYS = 2106
+HANZI_RE = re.compile(r"[\u4e00-\u9fff]")
+ALLOWED_QUALIFIED_RESOURCE_DIRS = {"values-in", "values-id", "values-night", "values-v30"}
+PROVIDER_TEXT_FILES = (
+    "app/src/main/java/me/rerere/rikkahub/data/datastore/DefaultProviders.kt",
+    "app/src/main/java/me/rerere/rikkahub/utils/AIIconMatcher.kt",
+    "app/src/test/java/me/rerere/rikkahub/utils/AIIconMatcherTest.kt",
+    "app/src/test/java/me/rerere/rikkahub/data/datastore/DefaultProvidersTest.kt",
+    "app/src/main/java/me/rerere/rikkahub/ui/components/ai/TranslationLanguages.kt",
+)
 PLACEHOLDER_RE = re.compile(
     r"\\n|\\'|%(?:\d+\$)?[-#+ 0,(<]*\d*(?:\.\d+)?[a-zA-Z%]"
     r"|\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_.-]*\}|&(?:amp|lt|gt|quot|apos);"
@@ -226,6 +235,28 @@ def validate():
                     errors.append(f"{module}/{locale}:{key}: placeholder mismatch")
         if len(serialized) == 2 and serialized["values-in"] != serialized["values-id"]:
             errors.append(f"{module}: values-in and values-id are not byte-identical")
+    # Only English and Indonesian translations are shipped. Preserve non-locale qualifiers.
+    for module in MODULES:
+        res_dir = ROOT / module / "src/main/res"
+        if res_dir.is_dir():
+            for directory in res_dir.iterdir():
+                if directory.is_dir() and directory.name.startswith("values-") and directory.name not in ALLOWED_QUALIFIED_RESOURCE_DIRS:
+                    errors.append(f"Unsupported locale/resource directory: {directory.relative_to(ROOT)}")
+        for locale in ("values", *LOCALES):
+            directory = res_dir / locale
+            if directory.is_dir():
+                for xml_file in directory.glob("*.xml"):
+                    try:
+                        content = xml_file.read_text(encoding="utf-8")
+                    except OSError as exc:
+                        errors.append(f"Cannot read {xml_file.relative_to(ROOT)}: {exc}")
+                        continue
+                    if HANZI_RE.search(content):
+                        errors.append(f"Hanzi character found in {xml_file.relative_to(ROOT)}")
+    for relative in PROVIDER_TEXT_FILES:
+        path = ROOT / relative
+        if path.is_file() and HANZI_RE.search(path.read_text(encoding="utf-8")):
+            errors.append(f"Hanzi character found in {relative}")
     if total != EXPECTED_TOTAL_KEYS:
         errors.append(f"Expected {EXPECTED_TOTAL_KEYS:,} source keys, found {total}")
     if errors:

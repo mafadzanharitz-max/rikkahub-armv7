@@ -10,23 +10,23 @@ class AIIconMatcherTest {
             "APIMart" to "apimart.svg",
             "OpenAI" to "openai.svg",
             "Gemini" to "gemini-color.svg",
-            "硅基流动" to "siliconflow.svg",
+            "SiliconFlow" to "siliconflow.svg",
             "DeepSeek" to "deepseek-color.svg",
-            "月之暗面" to "moonshot.svg",
+            "Moonshot AI (Kimi)" to "moonshot.svg",
             "OpenRouter" to "openrouter.svg",
             "Vercel AI Gateway" to "vercel.svg",
-            "阿里云百炼" to "alibabacloud-color.svg",
-            "火山引擎" to "bytedance-color.svg",
-            "智谱AI开放平台" to "zhipu-color.svg",
-            "阶跃星辰" to "stepfun-color.svg",
+            "Alibaba Cloud Bailian" to "alibabacloud-color.svg",
+            "Volcano Engine (Ark)" to "bytedance-color.svg",
+            "Zhipu AI (GLM)" to "zhipu-color.svg",
+            "StepFun" to "stepfun-color.svg",
             "302.AI" to "302ai.svg",
-            "腾讯Hunyuan" to "hunyuan-color.svg",
+            "Tencent Hunyuan" to "hunyuan-color.svg",
             "xAI" to "xai.svg",
             "STA1N API🍪" to "sta1n.png",
-            "小力孩文游AI" to "xiaolihai.png",
-            "钠API" to "naapi-color.svg",
+            "XiaoLiHai RP AI" to "xiaolihai.png",
+            "NaAPI" to "naapi-color.svg",
             "Sean AI" to "seanai-color.svg",
-            "砂糖酒馆" to "shatang.png",
+            "Shatang Tavern" to "shatang.png",
             "MaruCode" to "marucode.svg",
             "MiniMax" to "minimax-color.svg",
             "MIMO" to "xiaomimimo.svg",
@@ -53,13 +53,13 @@ class AIIconMatcherTest {
 
     @Test
     fun `Sean AI preset models resolve to Sean AI icon`() {
-        listOf("Sean AI", "SeanAI", "入梦 Flash").forEach { name ->
+        listOf("Sean AI", "SeanAI", "Dream Flash").forEach { name ->
             assertEquals(name, "seanai-color.svg", computeAIIconByName(name))
         }
     }
 
     @Test
     fun `Sugar Tavern is distinct from generic Tavern icon`() {
-        assertEquals("shatang.png", computeAIIconByName("砂糖酒馆"))
+        assertEquals("shatang.png", computeAIIconByName("Shatang Tavern"))
     }
 }

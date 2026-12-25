@@ -20,13 +20,13 @@ import kotlin.uuid.Uuid
 
 val DEFAULT_AUTO_MODEL_ID = Uuid.parse("b7055fb4-39f9-4042-a88a-0d80ed76cf08")
 
-/** Sean AI 内置提供商，推荐列表里也用同一个 id */
+/** Built-in Sean AI provider; the recommended list reuses the same ID */
 val SEAN_AI_PROVIDER_ID = Uuid.parse("d8a0f36a-4b57-4d6d-9952-cf63bd2fc4e7")
 
-/** Sean AI 官方提供的公开体验 Key，网关侧做了免费限额，不支持余额查询 */
+/** Public Sean AI trial key; usage is limited by the gateway and balance queries are unavailable */
 internal val SEAN_AI_TRIAL_API_KEY = "c2stTmpNTnk1RUtLZFNTWWxNR05hSFhKN1NjczJmZDRLUEREYURmaHpjcmVDa0RhYW5J".base64Decode()
 
-/** Sean AI 预置模型，按官方给的顺序排列 */
+/** Sean AI preset models in the order provided by the service */
 internal val SEAN_AI_MODELS = listOf(
     Model(
         id = Uuid.parse("cf44fe16-8dd3-4eef-9f8a-f5d1dd6dfa85"),
@@ -54,8 +54,8 @@ internal val SEAN_AI_MODELS = listOf(
     ),
     Model(
         id = Uuid.parse("3599ef7a-3e13-4950-aee3-974c1940cf63"),
-        modelId = "入梦 Flash",
-        displayName = "入梦 Flash",
+        modelId = "\u5165\u68a6 Flash",
+        displayName = "Dream Flash",
         inputModalities = listOf(Modality.TEXT, Modality.IMAGE),
         outputModalities = listOf(Modality.TEXT),
         abilities = listOf(ModelAbility.TOOL, ModelAbility.REASONING),
@@ -87,16 +87,16 @@ val DEFAULT_PROVIDERS = listOf(
         description = {
             Text(
                 text = buildAnnotatedString {
-                    append("提供 OpenAI、Claude、Google Gemini 等主流模型的高并发和稳定服务")
+                    append("Reliable, high-concurrency access to popular models including OpenAI, Claude, and Google Gemini")
                     appendLine()
-                    append("官网：")
+                    append("Website: ")
                     withLink(LinkAnnotation.Url("https://aihubmix.com?aff=pG7r")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("https://aihubmix.com")
                         }
                     }
                     appendLine()
-                    append("充值: ")
+                    append("Top up: ")
                     withLink(LinkAnnotation.Url("https://console.aihubmix.com/topup")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("https://console.aihubmix.com/topup")
@@ -107,7 +107,7 @@ val DEFAULT_PROVIDERS = listOf(
         },
         shortDescription = {
             Text(
-                text = "支持gpt, claude, gemini等200+模型"
+                text = "Supports 200+ models including GPT, Claude, and Gemini"
             )
         },
     ),
@@ -127,7 +127,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("56a94d29-c88b-41c5-8e09-38a7612d6cf8"),
-        name = "硅基流动",
+        name = "SiliconFlow",
         baseUrl = "https://api.siliconflow.cn/v1",
         apiKey = "",
         builtIn = true,
@@ -154,7 +154,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("d6c4d8c6-3f62-4ca9-a6f3-7ade6b15ecc3"),
-        name = "月之暗面",
+        name = "Moonshot AI (Kimi)",
         baseUrl = "https://api.moonshot.cn/v1",
         apiKey = "",
         enabled = true,
@@ -192,7 +192,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("f76cae46-069a-4334-ab8e-224e4979e58c"),
-        name = "阿里云百炼",
+        name = "Alibaba Cloud Bailian",
         baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1",
         apiKey = "",
         enabled = true,
@@ -200,7 +200,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("3dfd6f9b-f9d9-417f-80c1-ff8d77184191"),
-        name = "火山引擎",
+        name = "Volcano Engine (Ark)",
         baseUrl = "https://ark.cn-beijing.volces.com/api/v3",
         apiKey = "",
         enabled = true,
@@ -208,7 +208,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("3bc40dc1-b11a-46fa-863b-6306971223be"),
-        name = "智谱AI开放平台",
+        name = "Zhipu AI (GLM)",
         baseUrl = "https://open.bigmodel.cn/api/paas/v4",
         apiKey = "",
         enabled = true,
@@ -216,7 +216,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("f4f8870e-82d3-495b-9b64-d58e508b3b2c"),
-        name = "阶跃星辰",
+        name = "StepFun",
         baseUrl = "https://api.stepfun.com/v1",
         apiKey = "",
         enabled = true,
@@ -232,7 +232,7 @@ val DEFAULT_PROVIDERS = listOf(
         description = {
             Text(
                 text = buildAnnotatedString {
-                    append("企业级AI服务, 官网：")
+                    append("Enterprise AI services, Website: ")
                     withLink(LinkAnnotation.Url("https://302.ai/")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("https://302.ai/")
@@ -244,7 +244,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("ef5d149b-8e34-404b-818c-6ec242e5c3c5"),
-        name = "腾讯Hunyuan",
+        name = "Tencent Hunyuan",
         baseUrl = "https://tokenhub.tencentmaas.com/v1",
         apiKey = "",
         enabled = true,
@@ -261,7 +261,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("aecf04fd-cb5c-4582-aed2-e8bf393923fd"),
-        name = "随想AI网关",
+        name = "SuiXiang AI Gateway",
         baseUrl = "https://sui-xiang.com/v1",
         apiKey = "",
         enabled = true,
@@ -269,8 +269,8 @@ val DEFAULT_PROVIDERS = listOf(
         description = {
             Text(
                 text = buildAnnotatedString {
-                    append("可靠高效的 API 中继服务，提供 Claude、Codex、Gemini 等中继服务。注重隐私·无数据倒卖·无模型掺水，充值额度 1:1，按量付费。多线路冗余、跨区域容灾、自动故障切换，长链路 SSE 不中断。\n")
-                    append("官网：")
+                    append("Reliable API relay for Claude, Codex, and Gemini. Privacy-focused with no data resale or model degradation, 1:1 top-up credit, pay-as-you-go pricing, redundant routes, cross-region failover, and uninterrupted long-lived SSE.\n")
+                    append("Website: ")
                     withLink(LinkAnnotation.Url("https://sui-xiang.com")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("https://sui-xiang.com")
@@ -281,7 +281,7 @@ val DEFAULT_PROVIDERS = listOf(
         },
         shortDescription = {
             Text(
-                text = "Claude、Codex、Gemini 等中继服务，1:1 充值"
+                text = "Claude, Codex, and Gemini relay with 1:1 top-up credit"
             )
         },
     ),
@@ -307,9 +307,9 @@ val DEFAULT_PROVIDERS = listOf(
         description = {
             Text(
                 text = buildAnnotatedString {
-                    append("主要为 RP 玩家服务的站点")
+                    append("A service primarily for role-playing communities.")
                     appendLine()
-                    append("官网：")
+                    append("Website: ")
                     withLink(LinkAnnotation.Url("https://sta1n.ai")) {
                         withStyle(SpanStyle(MaterialTheme.colorScheme.primary)) {
                             append("https://sta1n.ai")
@@ -319,12 +319,12 @@ val DEFAULT_PROVIDERS = listOf(
             )
         },
         shortDescription = {
-            Text("主要为 RP 玩家服务的站点")
+            Text("A service primarily for role-playing communities.")
         },
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("66b91691-6ea3-43d5-9cbf-256adf719206"),
-        name = "小力孩文游AI",
+        name = "XiaoLiHai RP AI",
         baseUrl = "https://wen.ygxnhzy.cn/v1",
         apiKey = "",
         enabled = true,
@@ -338,7 +338,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("228e2443-f3bb-4222-970c-2c800aff514d"),
-        name = "钠API",
+        name = "NaAPI",
         baseUrl = "https://naapi.cc/v1",
         apiKey = "",
         enabled = true,
@@ -383,7 +383,7 @@ val DEFAULT_PROVIDERS = listOf(
     ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("12570f38-c170-4ef6-b92c-d02f5646902a"),
-        name = "砂糖酒馆",
+        name = "Shatang Tavern",
         baseUrl = "https://ai.ota1245.top/v1",
         apiKey = "",
         enabled = true,
