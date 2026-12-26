@@ -19,7 +19,7 @@ class QwenSubscriptionProviderTest {
     fun `model catalog uses AccountAuth and rotates a rejected bearer once`(): Unit = runBlocking {
         val observedAuthorization = CopyOnWriteArrayList<String?>()
         val client = OkHttpClient.Builder()
-            .addNetworkInterceptor { chain ->
+            .addInterceptor { chain ->
                 val request = chain.request()
                 val authorization = request.header("Authorization")
                 observedAuthorization += authorization
