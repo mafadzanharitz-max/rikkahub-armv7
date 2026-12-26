@@ -43,7 +43,7 @@ private fun Request.Builder.applyCredential(credential: OAuthCredential, applyHe
 }
 
 /** 覆盖流式、非流式、模型列表和额度查询请求 */
-private class AccountTokenAuthenticator(
+internal class AccountTokenAuthenticator(
     private val credentials: AccountCredentialProvider,
 ) : Authenticator {
     override fun authenticate(route: Route?, response: Response): Request? {
