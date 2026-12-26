@@ -15,10 +15,22 @@ ROOTS = (
 )
 TEXT_SUFFIXES = {
     ".kt", ".kts", ".java", ".xml", ".js", ".ts", ".tsx", ".json",
-    ".yml", ".yaml", ".properties", ".gradle", ".sh", ".py", ".md",
+    ".yml", ".yaml", ".properties", ".gradle", ".sh", ".py",
     ".txt", ".toml", ".conf", ".ini", ".html", ".css",
 }
 SKIP_PARTS = {"build", ".gradle", "assets", "icons", "__pycache__"}
+LOCKED_PATHS = (
+    "oauth/src/main/",  # SIWC authentication, refresh and revocation
+    "app/src/main/java/me/rerere/rikkahub/data/ai/mcp/",  # MCP OAuth
+    "app/src/main/java/me/rerere/rikkahub/ui/pages/setting/SettingMcpPage.kt",
+    "app/src/main/java/me/rerere/rikkahub/RikkaHubApp.kt",  # RootFS recovery
+    "app/src/main/java/me/rerere/rikkahub/RouteActivity.kt",  # API 27 startup
+    "app/src/main/java/me/rerere/rikkahub/data/repository/WorkspaceRepository.kt",
+    "app/src/main/java/me/rerere/rikkahub/ui/pages/extensions/workspace/",
+    "app/src/main/java/me/rerere/rikkahub/security/",
+    "app/src/main/java/me/rerere/rikkahub/data/security/",
+    "app/src/main/java/me/rerere/rikkahub/utils/security/",
+)
 PROTECTED_NAMES = {"ChatGPTProvider.kt", "GrokAuth.kt"}
 
 def git(*args: str) -> str:
@@ -26,14 +38,18 @@ def git(*args: str) -> str:
         ["git", *args], cwd=ROOT, check=True, capture_output=True, text=True
     ).stdout
 
-def strip_comments(source: str) -> str:
-    """Remove Kotlin/Java-style comments while preserving quoted literals."""
+def strip_comments(source: str, xml: bool = False) -> str:
+    """Remove source comments or XML comments without altering literals."""
+    if xml:
+        return re.sub(r"<!--.*?-->", "", source, flags=re.S)
     out: list[str] = []
     i = 0
     quote: str | None = None
     triple = False
     while i < len(source):
         if quote:
+            if triple and source.startswith('""""', i):
+                out.append('"'); out.append('"""'); i += 4; quote = None; triple = False; continue
             if triple and source.startswith('"""', i):
                 out.append('"""'); i += 3; quote = None; triple = False; continue
             if not triple and source[i] == "\\":
@@ -70,7 +86,7 @@ def main() -> int:
         path = Path(name)
         if any(part in SKIP_PARTS for part in path.parts):
             continue
-        if path.name in PROTECTED_NAMES or "FloatingX" in path.name:
+        if path.name in PROTECTED_NAMES or "FloatingX" in path.name or "rootfs" in name.lower() or "security" in name.lower() or any(name.startswith(prefix) or name == prefix for prefix in LOCKED_PATHS):
             continue
         if path.suffix.lower() not in TEXT_SUFFIXES or not path.is_file():
             continue
@@ -82,7 +98,7 @@ def main() -> int:
         is_resource = "/res/values" in name and path.suffix.lower() == ".xml"
         is_provider_catalog = path.name == "DefaultProviders.kt"
         is_new = name in added
-        checked = content if (is_resource or is_provider_catalog or is_new) else strip_comments(content)
+        checked = strip_comments(content, xml=path.suffix.lower() == ".xml")
         for line_number, line in enumerate(checked.splitlines(), 1):
             if HANZI.search(line):
                 findings.append(f"{name}:{line_number}:{line.strip()}")

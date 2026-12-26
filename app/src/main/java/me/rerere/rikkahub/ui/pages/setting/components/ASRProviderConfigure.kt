@@ -537,7 +537,7 @@ private fun CardGroupScope.stepASRItems(
                 onValueChange(setting.copy(hotwords = list))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("热词1, 热词2, 热词3") }
+            placeholder = { Text("Keyword 1, Keyword 2, Keyword 3") }
         )
     }
 }
@@ -548,7 +548,7 @@ private fun CardGroupScope.deepSeekASRItems(
 ) {
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_asr_configure_api_key)) },
-        supportingContent = { Text("DeepSeek 开放平台的 API Key") }
+        supportingContent = { Text("DeepSeek Open Platform API key") }
     ) {
         OutlinedTextField(
             value = setting.apiKey,
@@ -560,7 +560,7 @@ private fun CardGroupScope.deepSeekASRItems(
 
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_asr_configure_base_url)) },
-        supportingContent = { Text("请求地址为 {Base URL}/v1/tools/asr") }
+        supportingContent = { Text("Request URL: {Base URL}/v1/tools/asr") }
     ) {
         OutlinedTextField(
             value = setting.baseUrl,
@@ -572,7 +572,7 @@ private fun CardGroupScope.deepSeekASRItems(
 
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_asr_configure_sample_rate)) },
-        supportingContent = { Text("录音采样率，16000 Hz 即可满足识别") }
+        supportingContent = { Text("Recording sample rate; 16,000 Hz is sufficient for recognition") }
     ) {
         SelectTextField(
             value = "${setting.sampleRate} Hz",
@@ -586,7 +586,7 @@ private fun CardGroupScope.deepSeekASRItems(
 
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_asr_configure_segment_duration)) },
-        supportingContent = { Text("录音每满多少秒上传识别一段，0 表示停止录音时才上传。单段最长约 110 秒，超出会自动切段") }
+        supportingContent = { Text("Upload each recording segment after this many seconds. Set to 0 to upload only when recording stops. Each segment can be up to about 110 seconds; longer recordings are split automatically.") }
     ) {
         OutlinedNumberInput(
             value = setting.segmentDurationSec,

@@ -80,7 +80,7 @@ class DebugVM(
             .sortedByDescending { it.value }
         if (missing.isEmpty()) return 0
         val recovered = missing.mapIndexed { index, (id, _) ->
-            Assistant(id = id, name = "恢复的助手 ${index + 1}")
+            Assistant(id = id, name = "Restored assistant ${index + 1}")
         }
         settingsStore.update { it.copy(assistants = it.assistants + recovered) }
         return recovered.size
@@ -108,8 +108,8 @@ class DebugVM(
                 // 生成一个包含大量文本的消息（约 100KB 每条）
                 val largeText = buildString {
                     repeat(100) {
-                        append("这是一段很长的测试文本，用于测试 CursorWindow 的大小限制。")
-                        append("Row too big to fit into CursorWindow 错误通常发生在单行数据超过 2MB 时。")
+                        append("This is a long test string used to verify the CursorWindow size limit.")
+                        append("The 'Row too big to fit into CursorWindow' error usually occurs when a single row exceeds 2 MB.")
                         append("Lorem ipsum dolor sit amet, consectetur adipiscing elit. ")
                         append("Index: $index, Block: $it. ")
                     }
@@ -124,7 +124,7 @@ class DebugVM(
                 val assistantMessage = UIMessage(
                     id = Uuid.random(),
                     role = MessageRole.ASSISTANT,
-                    parts = listOf(UIMessagePart.Text("回复: $largeText")),
+                    parts = listOf(UIMessagePart.Text("Reply: $largeText")),
                     createdAt = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
                 )
 
@@ -138,7 +138,7 @@ class DebugVM(
             val conversation = Conversation(
                 id = Uuid.random(),
                 assistantId = DEFAULT_ASSISTANT_ID,
-                title = "超大对话测试 (${sizeMB}MB)",
+                title = "Oversized conversation test (${sizeMB}MB)",
                 messageNodes = messageNodes,
             )
 
@@ -164,7 +164,7 @@ class DebugVM(
             val conversation = Conversation(
                 id = Uuid.random(),
                 assistantId = DEFAULT_ASSISTANT_ID,
-                title = "${messageCount}条消息测试",
+                title = "${messageCount}-message test",
                 messageNodes = messageNodes,
             )
 
@@ -222,7 +222,7 @@ class DebugVM(
             val conversation = Conversation(
                 id = Uuid.random(),
                 assistantId = DEFAULT_ASSISTANT_ID,
-                title = "约 ${targetTokens / 1000}k token 对话测试",
+                title = "Approx. ${targetTokens / 1000}k-token conversation test",
                 messageNodes = messageNodes,
             )
 
@@ -232,11 +232,11 @@ class DebugVM(
 
     private fun randomMessageText(index: Int, role: MessageRole): String {
         val fragments = listOf(
-            "快速", "随机", "消息", "样例", "用于", "测试", "列表", "渲染", "滚动", "性能",
-            "聊天", "对话", "内容", "结构", "验证", "分页", "顺序", "稳定", "系统",
+            "quick", "random", "message", "sample", "used", "test", "list", "render", "scroll", "performance",
+            "chat", "conversation", "content", "structure", "verify", "pagination", "order", "stable", "system",
         )
         val wordCount = Random.nextInt(6, 14)
-        val prefix = if (role == MessageRole.USER) "用户" else "助手"
+        val prefix = if (role == MessageRole.USER) "User" else "Assistant"
         val body = List(wordCount) { fragments.random() }.joinToString(" ")
         return "$prefix#${index + 1}: $body"
     }

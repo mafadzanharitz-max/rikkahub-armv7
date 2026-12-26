@@ -57,7 +57,7 @@ fun TTSProviderConfigure(
                         is TTSProviderSetting.Step -> "Step"
                         is TTSProviderSetting.ElevenLabs -> "ElevenLabs"
                         is TTSProviderSetting.FishAudio -> "Fish Audio"
-                        is TTSProviderSetting.Volcengine -> "火山引擎"
+                        is TTSProviderSetting.Volcengine -> "Volcengine"
                         is TTSProviderSetting.DeepSeek -> "DeepSeek"
                     },
                     options = TTSProviderSetting.Types,
@@ -75,7 +75,7 @@ fun TTSProviderConfigure(
                             TTSProviderSetting.MiMo::class -> "MiMo"
                             TTSProviderSetting.ElevenLabs::class -> "ElevenLabs"
                             TTSProviderSetting.FishAudio::class -> "Fish Audio"
-                            TTSProviderSetting.Volcengine::class -> "火山引擎"
+                            TTSProviderSetting.Volcengine::class -> "Volcengine"
                             TTSProviderSetting.Step::class -> "Step"
                             TTSProviderSetting.DeepSeek::class -> "DeepSeek"
                             else -> providerClass.simpleName ?: "Unknown"
@@ -308,10 +308,10 @@ private fun CardGroupScope.miMoTTSItems(
     // Voice
     val voices = listOf(
         "mimo_default",
-        "冰糖",
-        "茉莉",
-        "苏打",
-        "白桦",
+        "Rock Candy",
+        "Jasmine",
+        "Soda",
+        "Birch",
         "Mia",
         "Chloe",
         "Milo",
@@ -982,8 +982,8 @@ private fun CardGroupScope.fishAudioTTSItems(
 
     // Model (下拉选择框 + 文本输入框，完全同 ElevenLabs 格式)
     val models = listOf(
-        "s2.1-pro" to "S2.1-Pro (推荐)",
-        "s2.1-pro-free" to "S2.1-Pro Free (免费)",
+        "s2.1-pro" to "S2.1-Pro (Recommended)",
+        "s2.1-pro-free" to "S2.1-Pro Free (Free)",
         "s2-pro" to "S2-Pro",
         "s1" to "S1"
     )
@@ -1059,7 +1059,7 @@ private fun CardGroupScope.stepTTSItems(
     // API Key
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_tts_page_api_key)) },
-        supportingContent = { Text("从阶跃星辰官网获取密钥: platform.stepfun.com/interface-key") }
+        supportingContent = { Text("Get an API key from the StepFun website: platform.stepfun.com/interface-key") }
     ) {
         OutlinedTextField(
             value = setting.apiKey,
@@ -1067,7 +1067,7 @@ private fun CardGroupScope.stepTTSItems(
                 onValueChange(setting.copy(apiKey = newApiKey))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("从阶跃星辰官网获取密钥") },
+            placeholder = { Text("Get an API key from the StepFun website") },
         )
     }
 
@@ -1088,10 +1088,10 @@ private fun CardGroupScope.stepTTSItems(
 
     // Model
     val models = listOf(
-        "step-tts-mini" to "step-tts-mini (轻量, 便宜)",
-        "step-tts-vivid" to "step-tts-vivid (情感丰富)",
-        "stepaudio-2.5-tts" to "stepaudio-2.5-tts (语境感知, 支持 instruction)",
-        "step-tts-2" to "step-tts-2 (上一代)",
+        "step-tts-mini" to "step-tts-mini (Lightweight, low cost)",
+        "step-tts-vivid" to "step-tts-vivid (Expressive)",
+        "stepaudio-2.5-tts" to "stepaudio-2.5-tts (Context-aware, supports instructions)",
+        "step-tts-2" to "step-tts-2 (Previous generation)",
     )
 
     formItem(
@@ -1116,37 +1116,37 @@ private fun CardGroupScope.stepTTSItems(
     // 部分常用 voice-id, 完整列表见官方开发指南
     // https://platform.stepfun.com/docs/zh/guides/developer/tts
     val voices = listOf(
-        "elegantgentle-female" to "气质温婉 (elegantgentle-female)",
-        "livelybreezy-female" to "活力轻快 (livelybreezy-female)",
-        "energeticconfident-female" to "活力自信 (energeticconfident-female)",
-        "jingdiannvsheng" to "经典女声 (jingdiannvsheng)",
-        "wenroushunv" to "温柔熟女 (wenroushunv)",
-        "tianmeinvsheng" to "甜美女声 (tianmeinvsheng)",
-        "qingchunshaonv" to "清纯少女 (qingchunshaonv)",
-        "wenrounvsheng" to "温柔女声 (wenrounvsheng)",
-        "ruanmengnvsheng" to "软萌女生 (ruanmengnvsheng)",
-        "youyanvsheng" to "优雅女生 (youyanvsheng)",
-        "lengyanyujie" to "冷艳御姐 (lengyanyujie)",
-        "shuangkuaijiejie" to "爽快姐姐 (shuangkuaijiejie)",
-        "wenjingxuejie" to "文静学姐 (wenjingxuejie)",
-        "linjiajiejie" to "邻家姐姐 (linjiajiejie)",
-        "linjiameimei" to "邻家妹妹 (linjiameimei)",
-        "zhixingjiejie" to "知性姐姐 (zhixingjiejie)",
-        "cixingnansheng" to "磁性男声 (cixingnansheng)",
-        "wenrounansheng" to "温柔男声 (wenrounansheng)",
-        "yuanqinansheng" to "元气男声 (yuanqinansheng)",
-        "zhengpaiqingnian" to "正派青年 (zhengpaiqingnian)",
-        "ruyananshi" to "儒雅男士 (ruyananshi)",
-        "boyinnansheng" to "播音男声 (boyinnansheng)",
-        "shenchennanyin" to "深沉男音 (shenchennanyin)",
-        "shuangkuainansheng" to "爽快男声 (shuangkuainansheng)",
-        "ganliannvsheng" to "干练女声 (ganliannvsheng)",
-        "qinhenvsheng" to "亲切女声 (qinhenvsheng)",
-        "huolinvsheng" to "活力女声 (huolinvsheng)",
-        "jilingshaonv" to "机灵少女 (jilingshaonv)",
-        "yuanqishaonv" to "元气少女 (yuanqishaonv)",
-        "wenrougongzi" to "温柔公子 (wenrougongzi)",
-        "qingniandaxuesheng" to "青年大学生 (qingniandaxuesheng)",
+        "elegantgentle-female" to "Elegant and gentle (elegantgentle-female)",
+        "livelybreezy-female" to "Lively and breezy (livelybreezy-female)",
+        "energeticconfident-female" to "Energetic and confident (energeticconfident-female)",
+        "jingdiannvsheng" to "Classic female voice (jingdiannvsheng)",
+        "wenroushunv" to "Warm mature female voice (wenroushunv)",
+        "tianmeinvsheng" to "Sweet female voice (tianmeinvsheng)",
+        "qingchunshaonv" to "Fresh young female voice (qingchunshaonv)",
+        "wenrounvsheng" to "Gentle female voice (wenrounvsheng)",
+        "ruanmengnvsheng" to "Soft and cute female voice (ruanmengnvsheng)",
+        "youyanvsheng" to "Elegant female voice (youyanvsheng)",
+        "lengyanyujie" to "Cool, poised female voice (lengyanyujie)",
+        "shuangkuaijiejie" to "Cheerful older-sister voice (shuangkuaijiejie)",
+        "wenjingxuejie" to "Calm senior-student voice (wenjingxuejie)",
+        "linjiajiejie" to "Girl-next-door older-sister voice (linjiajiejie)",
+        "linjiameimei" to "Girl-next-door younger-sister voice (linjiameimei)",
+        "zhixingjiejie" to "Intellectual older-sister voice (zhixingjiejie)",
+        "cixingnansheng" to "Resonant male voice (cixingnansheng)",
+        "wenrounansheng" to "Gentle male voice (wenrounansheng)",
+        "yuanqinansheng" to "Energetic male voice (yuanqinansheng)",
+        "zhengpaiqingnian" to "Upright young male voice (zhengpaiqingnian)",
+        "ruyananshi" to "Refined male voice (ruyananshi)",
+        "boyinnansheng" to "Broadcast-style male voice (boyinnansheng)",
+        "shenchennanyin" to "Deep male voice (shenchennanyin)",
+        "shuangkuainansheng" to "Cheerful male voice (shuangkuainansheng)",
+        "ganliannvsheng" to "Confident female voice (ganliannvsheng)",
+        "qinhenvsheng" to "Friendly female voice (qinhenvsheng)",
+        "huolinvsheng" to "Lively female voice (huolinvsheng)",
+        "jilingshaonv" to "Clever young female voice (jilingshaonv)",
+        "yuanqishaonv" to "Energetic young female voice (yuanqishaonv)",
+        "wenrougongzi" to "Gentle young male voice (wenrougongzi)",
+        "qingniandaxuesheng" to "University-age young adult voice (qingniandaxuesheng)",
     )
 
     formItem(
@@ -1172,7 +1172,7 @@ private fun CardGroupScope.stepTTSItems(
 
     formItem(
         headlineContent = { Text("Response Format") },
-        supportingContent = { Text("音频编码格式 (注意 StepFun API 字段名为 camelCase)") }
+        supportingContent = { Text("Audio encoding format (note: the StepFun API field name uses camelCase)") }
     ) {
         SelectTextField(
             value = setting.responseFormat,
@@ -1190,7 +1190,7 @@ private fun CardGroupScope.stepTTSItems(
     // Speed
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_tts_page_speed)) },
-        supportingContent = { Text("语速 (0.5 - 2.0, 1.0 为正常)") }
+        supportingContent = { Text("Speech rate (0.5–2.0; 1.0 is normal)") }
     ) {
         OutlinedNumberInput(
             value = setting.speed,
@@ -1207,7 +1207,7 @@ private fun CardGroupScope.stepTTSItems(
     // Volume
     formItem(
         headlineContent = { Text("Volume") },
-        supportingContent = { Text("音量 (0.1 - 2.0, 1.0 为正常)") }
+        supportingContent = { Text("Volume (0.1–2.0; 1.0 is normal)") }
     ) {
         OutlinedNumberInput(
             value = setting.volume,
@@ -1226,7 +1226,7 @@ private fun CardGroupScope.stepTTSItems(
 
     formItem(
         headlineContent = { Text("Sample Rate") },
-        supportingContent = { Text("采样率 (Hz)") }
+        supportingContent = { Text("Sample rate (Hz)") }
     ) {
         SelectTextField(
             value = setting.sampleRate.toString(),
@@ -1243,7 +1243,7 @@ private fun CardGroupScope.stepTTSItems(
     // Instruction (仅 stepaudio-2.5-tts 生效)
     formItem(
         headlineContent = { Text("Instruction") },
-        supportingContent = { Text("全局语境指令, 仅 stepaudio-2.5-tts 生效 (≤200 字符, 留空不下发)") }
+        supportingContent = { Text("Global context instruction, only for stepaudio-2.5-tts (≤200 characters; leave blank to omit)") }
     ) {
         OutlinedTextField(
             value = setting.instruction,
@@ -1254,7 +1254,7 @@ private fun CardGroupScope.stepTTSItems(
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("例如: 语气温柔, 语速偏慢") },
+            placeholder = { Text("For example: gentle tone, slightly slower speech") },
             minLines = 2,
             maxLines = 4,
         )
@@ -1267,7 +1267,7 @@ private fun CardGroupScope.volcengineTTSItems(
 ) {
     formItem(
         headlineContent = { Text("API Key") },
-        supportingContent = { Text("请填写豆包语音控制台的 API Key，不是火山方舟控制台的 API Key。") }
+        supportingContent = { Text("Enter the API key from the Doubao Speech Console, not the Volcano Ark Console.") }
     ) {
         var keyVisible by remember(setting.id) { mutableStateOf(false) }
         OutlinedTextField(
@@ -1278,7 +1278,7 @@ private fun CardGroupScope.volcengineTTSItems(
                 IconButton(onClick = { keyVisible = !keyVisible }) {
                     Icon(
                         imageVector = if (keyVisible) HugeIcons.ViewOff else HugeIcons.View,
-                        contentDescription = if (keyVisible) "隐藏 API Key" else "显示 API Key",
+                        contentDescription = if (keyVisible) "Hide API key" else "Show API key",
                     )
                 }
             },
@@ -1296,8 +1296,8 @@ private fun CardGroupScope.volcengineTTSItems(
         )
     }
     formItem(
-        headlineContent = { Text("资源 ID") },
-        supportingContent = { Text("需与已开通的服务和音色匹配，默认 seed-tts-2.0。") }
+        headlineContent = { Text("Resource ID") },
+        supportingContent = { Text("Must match the enabled service and voice; defaults to seed-tts-2.0.") }
     ) {
         OutlinedTextField(
             value = setting.resourceId,
@@ -1307,8 +1307,8 @@ private fun CardGroupScope.volcengineTTSItems(
         )
     }
     formItem(
-        headlineContent = { Text("音色 ID") },
-        supportingContent = { Text("填写控制台中的音色 ID，默认使用 VV 音色。") }
+        headlineContent = { Text("Voice ID") },
+        supportingContent = { Text("Enter the Voice ID from the console; the default is the VV voice.") }
     ) {
         OutlinedTextField(
             value = setting.speaker,
@@ -1319,7 +1319,7 @@ private fun CardGroupScope.volcengineTTSItems(
     }
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_tts_page_speed)) },
-        supportingContent = { Text("范围 -50～100，0 为正常语速，-50 为半速，100 为两倍速。") }
+        supportingContent = { Text("Range: -50 to 100; 0 is normal speed, -50 is half speed, and 100 is double speed.") }
     ) {
         OutlinedNumberInput(
             value = setting.speechRate,
@@ -1335,7 +1335,7 @@ private fun CardGroupScope.deepSeekTTSItems(
 ) {
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_tts_page_api_key)) },
-        supportingContent = { Text("DeepSeek 开放平台的 API Key") }
+        supportingContent = { Text("DeepSeek Open Platform API key") }
     ) {
         OutlinedTextField(
             value = setting.apiKey,
@@ -1348,7 +1348,7 @@ private fun CardGroupScope.deepSeekTTSItems(
 
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_tts_page_base_url)) },
-        supportingContent = { Text("请求地址为 {Base URL}/v1/tools/tts") }
+        supportingContent = { Text("Request URL: {Base URL}/v1/tools/tts") }
     ) {
         OutlinedTextField(
             value = setting.baseUrl,
@@ -1360,12 +1360,12 @@ private fun CardGroupScope.deepSeekTTSItems(
     }
 
     val voices = listOf(
-        "stella" to "Stella（女声）",
-        "tide" to "Tide（男声）",
+        "stella" to "Stella (female)",
+        "tide" to "Tide (male)",
     )
     formItem(
         headlineContent = { Text(stringResource(R.string.setting_tts_page_voice)) },
-        supportingContent = { Text("语种根据文本自动识别，不支持调节语速") }
+        supportingContent = { Text("Language is detected automatically from the text; speech rate cannot be adjusted.") }
     ) {
         SelectTextField(
             value = setting.voiceId,
