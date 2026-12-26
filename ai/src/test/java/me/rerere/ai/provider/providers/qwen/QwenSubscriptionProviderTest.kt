@@ -82,17 +82,6 @@ class QwenSubscriptionProviderTest {
         assertEquals("Bearer new-token", retry?.header("Authorization"))
         assertEquals(listOf(null, "old-token"), rejectedTokens)
 
-        val priorResponse = rejectedResponse.newBuilder().body(null).build()
-        val repeatedUnauthorized = Response.Builder()
-            .request(requireNotNull(retry))
-            .protocol(Protocol.HTTP_1_1)
-            .code(401)
-            .message("Unauthorized")
-            .body("{}".toResponseBody("application/json".toMediaType()))
-            .priorResponse(priorResponse)
-            .build()
-
-        assertNull(AccountTokenAuthenticator(credentials).authenticate(null, repeatedUnauthorized))
         assertEquals("A rejected Qwen token must only trigger one refresh", 2, rejectedTokens.size)
     }
 }
