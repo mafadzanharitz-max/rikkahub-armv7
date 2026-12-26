@@ -108,8 +108,8 @@ class QwenSubscriptionProvider(
      * The shared AccountAuth path supplies the Bearer token and tags requests so a 401
      * can rotate the token pair once. Redirects stay disabled on this credential-bearing client.
      */
-    private fun accountClient(setting: ProviderSetting.QwenSubscription): OkHttpClient =
-        client.newBuilder()
+    private fun accountClient(setting: ProviderSetting.QwenSubscription): OkHttpClient {
+        val clientWithAccountHeaders = client.newBuilder()
             .addInterceptor { chain ->
                 val builder = chain.request().newBuilder()
                 runBlocking {
@@ -117,8 +117,9 @@ class QwenSubscriptionProvider(
                 }
                 chain.proceed(builder.build())
             }
-            .withAccountAuthenticator(credentials)
             .build()
+        return clientWithAccountHeaders.withAccountAuthenticator(credentials)
+    }
 
     private fun openAI(setting: ProviderSetting.QwenSubscription) =
         OpenAIProvider(accountClient(setting))
