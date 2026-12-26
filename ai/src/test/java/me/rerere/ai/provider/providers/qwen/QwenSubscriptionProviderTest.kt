@@ -49,6 +49,7 @@ class QwenSubscriptionProviderTest {
             me.rerere.ai.provider.Modality.TEXT,
             me.rerere.ai.provider.Modality.IMAGE,
         )))
+    }
 
     @Test
     fun accountAuthRotatesARejectedQwenBearerExactlyOnce(): Unit = runBlocking {
@@ -89,6 +90,5 @@ class QwenSubscriptionProviderTest {
             assertEquals(200, it.code)
         }
         assertEquals(listOf("Bearer old-token", "Bearer new-token"), observedAuthorization)
-    }
     }
 }
