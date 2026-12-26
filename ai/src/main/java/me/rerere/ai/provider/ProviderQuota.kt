@@ -67,5 +67,6 @@ val ProviderSetting.supportsQuota: Boolean
     get() = when (this) {
         is ProviderSetting.ApiKey -> quotaQuery.enabled
         is ProviderSetting.ChatGPT -> credential != null
+        is ProviderSetting.QwenSubscription -> false
         is ProviderSetting.Account -> credential != null
     }

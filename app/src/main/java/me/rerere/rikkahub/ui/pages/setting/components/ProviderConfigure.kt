@@ -39,6 +39,7 @@ import me.rerere.ai.provider.supportsQuota
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.ai.account.AccountLoginStatus
 import me.rerere.rikkahub.data.ai.account.ChatGPTAuth
+import me.rerere.rikkahub.data.ai.account.QwenAuth
 import me.rerere.oauth.CustomTabsOAuthAuthorizationLauncher
 import me.rerere.rikkahub.data.ai.account.ProviderAccountManager
 import me.rerere.rikkahub.data.datastore.DEFAULT_PROVIDERS
@@ -129,6 +130,14 @@ fun ProviderConfigure(
                 serviceName = "Grok",
                 plan = null,
                 disclaimer = stringResource(R.string.setting_provider_page_grok_disclaimer),
+            )
+
+            is ProviderSetting.QwenSubscription -> ProviderConfigureAccount(
+                provider = provider,
+                onEdit = onEdit,
+                serviceName = "Qwen",
+                plan = provider.credential?.plan?.let { "Qwen ${QwenAuth.planDisplayName(it)}" },
+                disclaimer = stringResource(R.string.setting_provider_page_qwen_disclaimer),
             )
         }
     }

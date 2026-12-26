@@ -85,6 +85,7 @@ class ProviderAccountManager(
                     val credential = when (provider) {
                         is ProviderSetting.ChatGPT -> loginChatGPT(provider, attempt, context.applicationContext)
                         is ProviderSetting.Grok -> loginGrok(providerId, context.applicationContext)
+                        is ProviderSetting.QwenSubscription -> loginQwen(providerId, context.applicationContext)
                     }
                     persistLoginCredential(provider, attempt, credential)
                     if (loginAttempts.isCurrent(providerId, attempt)) setStatus(providerId, null)
@@ -149,6 +150,9 @@ class ProviderAccountManager(
                         }
                         is ProviderSetting.Grok -> runCatching {
                             GrokAuth.revokeRefreshToken(client, refreshToken)
+                        }.getOrDefault(false)
+                        is ProviderSetting.QwenSubscription -> runCatching {
+                            QwenAuth.revokeRefreshToken(client, refreshToken)
                         }.getOrDefault(false)
                         else -> false
                     }
@@ -299,6 +303,18 @@ class ProviderAccountManager(
                         token = oauthClient.refreshToken(GrokAuth.refreshRequest(refreshToken)),
                         previous = credential,
                     )
+
+                    is ProviderSetting.QwenSubscription -> QwenAuth.toCredential(
+                        token = oauthClient.refreshToken(QwenAuth.refreshRequest(refreshToken)),
+                        userInfo = QwenAuth.UserInfo(
+                            subject = credential.subject
+                                ?: credential.accountId
+                                ?: error("Missing Qwen account identity"),
+                            email = credential.email,
+                            memberType = credential.plan ?: error("Missing Qwen membership"),
+                        ),
+                        previous = credential,
+                    )
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -417,6 +433,25 @@ class ProviderAccountManager(
             )
             val credential = GrokAuth.toCredential(token, previous = null)
             if (credential.email != null) credential else credential.copy(email = fetchGrokEmail(credential))
+        }
+
+    private suspend fun loginQwen(providerId: Uuid, context: Context): OAuthCredential =
+        withContext(Dispatchers.IO) {
+            val authorization = QwenAuth.requestDeviceAuthorization(client)
+            val verificationUrl = authorization.verificationUriComplete ?: authorization.verificationUri
+            require(QwenAuth.isVerificationUrl(verificationUrl)) {
+                "Qwen returned an untrusted authorization URL"
+            }
+            setStatus(providerId, AccountLoginStatus.DeviceCode(authorization.userCode, verificationUrl))
+            withContext(Dispatchers.Main) {
+                CustomTabsOAuthAuthorizationLauncher.launch(context, verificationUrl)
+            }
+            val token = oauthClient.awaitDeviceToken(
+                QwenAuth.deviceTokenRequest(authorization.deviceCode),
+                authorization,
+            )
+            val userInfo = QwenAuth.fetchUserInfo(client, token.accessToken)
+            QwenAuth.toCredential(token, userInfo, previous = null)
         }
 
     // token 里没有邮箱时查 userinfo，只用于界面展示，查不到不影响登录

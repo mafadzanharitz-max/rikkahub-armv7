@@ -2067,4 +2067,5 @@
   <string name="shatang_description">Focused on character chat with transparent pay-per-use pricing. Offers leading text models including Gemini, Claude, and DeepSeek, plus NAI image and video models. Privacy-focused: no data resale or model degradation, with 1:1 top-up credit.
 [Register](https://ai.ota1245.top/sign-up?aff=ESIF)</string>
   <string name="shatang_short_description">Character chat, pay-per-use · Gemini / Claude / DeepSeek / NAI image generation</string>
+  <string name="setting_provider_page_qwen_disclaimer">Sign in with an active Qwen Plus or Pro subscription. Access tokens are sent only to the official Qwen inference endpoint.</string>
 </resources>

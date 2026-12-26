@@ -19,6 +19,31 @@ import kotlin.uuid.Uuid
  * 添加后的提供商详情页展示带链接的完整 [ProviderSetting.description]。
  */
 val RECOMMENDED_PROVIDERS: List<ProviderSetting> = listOf(
+    ProviderSetting.QwenSubscription(
+        id = Uuid.parse("a6c0e8f0-6d5f-4a0a-a0b0-0c2f6e77a201"),
+        name = "Qwen",
+        enabled = true,
+        description = {
+            Text("Sign in with an active Qwen Plus or Pro subscription using secure device authorization.")
+        },
+        shortDescription = {
+            ShortDescription("Qwen Plus and Pro subscription via device-code OAuth")
+        },
+    ),
+    ProviderSetting.OpenAI(
+        id = Uuid.parse("c2c81d79-2d40-4d4c-8f11-7f3e0ac0a201"),
+        name = "Qwen Coding Plan",
+        baseUrl = "https://coding.dashscope.aliyuncs.com/v1",
+        apiKey = "",
+        enabled = true,
+        builtIn = true,
+        description = {
+            Text("Use an Alibaba Cloud Coding Plan API key (sk-sp-...) for interactive coding sessions only. The plan is not for application backends or automated, non-interactive requests.")
+        },
+        shortDescription = {
+            ShortDescription("Qwen Coding Plan · interactive coding sessions only")
+        },
+    ),
     ProviderSetting.OpenAI(
         id = Uuid.parse("3de58b04-7ac6-4f25-8880-2e2638aeb1d6"),
         name = "STA1N API🍪",

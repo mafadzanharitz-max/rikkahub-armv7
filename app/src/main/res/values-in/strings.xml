@@ -2064,4 +2064,5 @@
   <string name="shatang_description">Berfokus pada chat karakter dengan harga per penggunaan yang transparan. Menyediakan model teks populer seperti Gemini, Claude, dan DeepSeek, serta model gambar dan video NAI. Mengutamakan privasi: tanpa jual-beli data atau manipulasi model, dengan kredit isi ulang 1:1.
 [Daftar](https://ai.ota1245.top/sign-up?aff=ESIF)</string>
   <string name="shatang_short_description">Chat karakter, bayar per penggunaan · Gemini / Claude / DeepSeek / gambar NAI</string>
+  <string name="setting_provider_page_qwen_disclaimer">Masuk dengan langganan Qwen Plus atau Pro yang aktif. Token akses hanya dikirim ke endpoint inferensi resmi Qwen.</string>
 </resources>

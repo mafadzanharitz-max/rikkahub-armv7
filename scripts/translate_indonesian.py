@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("app", "search", "ui", "oauth")
 LOCALES = ("values-in", "values-id")
-EXPECTED_TOTAL_KEYS = 2106
+EXPECTED_TOTAL_KEYS = 2107
 HANZI_RE = re.compile(r"[\u4e00-\u9fff]")
 ALLOWED_QUALIFIED_RESOURCE_DIRS = {"values-in", "values-id", "values-night", "values-v30"}
 PROVIDER_TEXT_FILES = (
