@@ -75,9 +75,39 @@ internal object QwenAuth {
         refreshToken = refreshToken,
     )
 
+    /**
+     * Build the native Qwen Code subscription authorization page from the server-issued
+     * verification URI and user code. Android uses the desktop attribution in Qwen's web flow.
+     */
+    fun verificationUrl(authorization: OAuthHttpClient.DeviceAuthorization): String {
+        val suppliedUrl = (
+            authorization.verificationUriComplete ?: authorization.verificationUri
+            ).toHttpUrlOrNull() ?: error("Qwen returned an invalid authorization URL")
+        require(suppliedUrl.isHttps && suppliedUrl.host == "chat.qwen.ai" && suppliedUrl.port == 443) {
+            "Qwen returned an untrusted authorization URL"
+        }
+        require(authorization.userCode.isNotBlank()) { "Qwen returned an empty device user code" }
+        return suppliedUrl.newBuilder()
+            .encodedPath("/authorize")
+            .query(null)
+            .addQueryParameter("user_code", authorization.userCode)
+            .addQueryParameter("client", "desktop")
+            .addQueryParameter("entry", "qwen_code")
+            .addQueryParameter("paywallScene", "desktop")
+            .build()
+            .toString()
+    }
+
     fun isVerificationUrl(value: String): Boolean {
         val url = value.toHttpUrlOrNull() ?: return false
-        return url.isHttps && url.host == "chat.qwen.ai"
+        return url.isHttps &&
+            url.host == "chat.qwen.ai" &&
+            url.port == 443 &&
+            url.encodedPath == "/authorize" &&
+            !url.queryParameter("user_code").isNullOrBlank() &&
+            url.queryParameter("client") == "desktop" &&
+            url.queryParameter("entry") == "qwen_code" &&
+            url.queryParameter("paywallScene") == "desktop"
     }
 
     suspend fun fetchUserInfo(http: OkHttpClient, accessToken: String): UserInfo {

@@ -1,5 +1,7 @@
 package me.rerere.rikkahub.ui.pages.setting.components
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -17,6 +19,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -385,6 +388,7 @@ private fun ProviderConfigureAccount(
     val accountManager = koinInject<ProviderAccountManager>()
     val toaster = LocalToaster.current
     val remoteLogoutWarning = stringResource(R.string.setting_provider_page_remote_logout_warning)
+    val codeCopiedMessage = stringResource(R.string.setting_provider_page_code_copied)
     val loginStatus by accountManager.loginStatus.collectAsStateWithLifecycle()
     val status = loginStatus[provider.id]
     val credential = provider.credential
@@ -423,6 +427,17 @@ private fun ProviderConfigureAccount(
                 leadingContent = { ContainedLoadingIndicator(modifier = Modifier.size(40.dp)) },
                 overlineContent = { Text(stringResource(R.string.setting_provider_page_device_code_hint)) },
                 supportingContent = { Text(stringResource(R.string.setting_provider_page_device_code_reopen)) },
+                trailingContent = {
+                    TextButton(
+                        onClick = {
+                            val clipboard = context.getSystemService(ClipboardManager::class.java)
+                            clipboard.setPrimaryClip(ClipData.newPlainText("Qwen device code", status.userCode))
+                            toaster.show(codeCopiedMessage)
+                        },
+                    ) {
+                        Text(stringResource(R.string.setting_provider_page_copy_code))
+                    }
+                },
                 headlineContent = {
                     Text(
                         text = status.userCode,

@@ -438,9 +438,9 @@ class ProviderAccountManager(
     private suspend fun loginQwen(providerId: Uuid, context: Context): OAuthCredential =
         withContext(Dispatchers.IO) {
             val authorization = QwenAuth.requestDeviceAuthorization(client)
-            val verificationUrl = authorization.verificationUriComplete ?: authorization.verificationUri
+            val verificationUrl = QwenAuth.verificationUrl(authorization)
             require(QwenAuth.isVerificationUrl(verificationUrl)) {
-                "Qwen returned an untrusted authorization URL"
+                "Qwen returned an invalid subscription authorization URL"
             }
             setStatus(providerId, AccountLoginStatus.DeviceCode(authorization.userCode, verificationUrl))
             withContext(Dispatchers.Main) {

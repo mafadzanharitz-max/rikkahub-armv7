@@ -1695,6 +1695,8 @@
   <string name="setting_provider_page_grok_disclaimer">Gunakan langganan SuperGrok Anda dengan masuk seperti Grok CLI. Eksperimental: xAI dapat mengubah atau membatasi ini kapan saja.</string>
   <string name="setting_provider_page_device_code_hint">Konfirmasi kode ini di browser</string>
   <string name="setting_provider_page_device_code_reopen">Ketuk untuk membuka halaman lagi</string>
+  <string name="setting_provider_page_copy_code">Salin Kode</string>
+  <string name="setting_provider_page_code_copied">Kode berhasil disalin</string>
   <string name="setting_provider_page_type_subscription">%s Berlangganan</string>
   <string name="workspace_page_type_local">Lokal workspace</string>
   <string name="workspace_page_type_local_desc">Berjalan di sandbox Linux pada perangkat ini dan memerlukan Rootfs</string>

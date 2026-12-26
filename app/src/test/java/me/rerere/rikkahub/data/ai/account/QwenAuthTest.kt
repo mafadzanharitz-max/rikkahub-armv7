@@ -35,11 +35,34 @@ class QwenAuthTest {
     }
 
     @Test
-    fun `verification URL is restricted to the official Qwen browser origin`() {
-        assertTrue(QwenAuth.isVerificationUrl("https://chat.qwen.ai/authorize?user_code=ABCD"))
-        assertFalse(QwenAuth.isVerificationUrl("http://chat.qwen.ai/authorize"))
-        assertFalse(QwenAuth.isVerificationUrl("https://chat.qwen.ai.example.org/authorize"))
-        assertFalse(QwenAuth.isVerificationUrl("https://example.org/authorize"))
+    fun `verification URL uses the official subscription authorization route`() {
+        val authorization = OAuthHttpClient.DeviceAuthorization(
+            deviceCode = "device-secret",
+            userCode = "ABCD-1234",
+            verificationUri = "https://chat.qwen.ai/",
+            verificationUriComplete = "https://chat.qwen.ai/?entry=qwen_code",
+            expiresIn = 900,
+            interval = 5,
+        )
+
+        val url = QwenAuth.verificationUrl(authorization)
+        val parsed = okhttp3.HttpUrl.get(url)
+
+        assertEquals("/authorize", parsed.encodedPath)
+        assertEquals("ABCD-1234", parsed.queryParameter("user_code"))
+        assertEquals("desktop", parsed.queryParameter("client"))
+        assertEquals("qwen_code", parsed.queryParameter("entry"))
+        assertEquals("desktop", parsed.queryParameter("paywallScene"))
+        assertTrue(QwenAuth.isVerificationUrl(url))
+    }
+
+    @Test
+    fun `verification URL rejects untrusted origins and incomplete routes`() {
+        assertFalse(QwenAuth.isVerificationUrl("http://chat.qwen.ai/authorize?user_code=ABCD"))
+        assertFalse(QwenAuth.isVerificationUrl("https://chat.qwen.ai.example.org/authorize?user_code=ABCD"))
+        assertFalse(QwenAuth.isVerificationUrl("https://example.org/authorize?user_code=ABCD"))
+        assertFalse(QwenAuth.isVerificationUrl("https://chat.qwen.ai/?user_code=ABCD"))
+        assertFalse(QwenAuth.isVerificationUrl("https://chat.qwen.ai/authorize"))
     }
 
     @Test
