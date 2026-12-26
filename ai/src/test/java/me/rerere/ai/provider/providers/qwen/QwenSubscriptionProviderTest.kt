@@ -63,7 +63,7 @@ class QwenSubscriptionProviderTest {
         }
         val accountAuth = Interceptor { chain ->
             val request = chain.request().newBuilder()
-            request.configureAccountAuth(credentials, setting, emptyList()) {}
+            runBlocking { request.configureAccountAuth(credentials, setting, emptyList()) {} }
             chain.proceed(request.build())
         }
         val fakeQwen = Interceptor { chain ->
