@@ -2,6 +2,7 @@ package me.rerere.rikkahub.data.ai.account
 
 import kotlinx.coroutines.runBlocking
 import me.rerere.oauth.OAuthHttpClient
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -46,7 +47,7 @@ class QwenAuthTest {
         )
 
         val url = QwenAuth.verificationUrl(authorization)
-        val parsed = okhttp3.HttpUrl.get(url)
+        val parsed = url.toHttpUrl()
 
         assertEquals("/authorize", parsed.encodedPath)
         assertEquals("ABCD-1234", parsed.queryParameter("user_code"))
